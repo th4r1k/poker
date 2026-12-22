@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>Poker para campeões</title>
+<meta name="description" content="Treino de Texas Hold'em em português: mesa com cinco bots, treinos, calculadoras e guia. Funciona sem internet.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#470919">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icones/icone-180.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="abertura/640x1136.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="abertura/750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1242x2208.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="abertura/828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1260x2736.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="abertura/1320x2868.png">
+<script>if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode:'+m+')').matches))document.documentElement.classList.add('app')</script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/instalado.css">
+</head>
+<body>
+<div class="faixa" id="faixa" aria-hidden="true"></div>
+<header class="top">
+ <a class="marca" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="14" height="20" rx="2.5" transform="rotate(-10 10 15)" fill="#8fd0ff"/><rect x="11" y="4" width="14" height="20" rx="2.5" transform="rotate(8 18 14)" fill="#fff"/><path d="M18.6 9.300c1.3 2.5 5 4.2 5 7.2 0 1.5-1.2 2.5-2.5 2.5-.8 0-1.4-.4-1.9-1 .1 1 .5 1.7 1.2 2.200h-3.800c.7-.5 1.1-1.2 1.3-2.2-.5.6-1.2 1-2 1-1.3 0-2.4-1-2.4-2.5 0-3 3.8-4.7 5.1-7.200z" fill="#6a1029"/></svg>Poker para campeões</a>
+ <nav class="abas" aria-label="Principal"><a href="#inicio">Início</a><a href="#treino">Treinar</a><a href="#mesa">Mesa</a><a href="#ferramentas">Ferramentas</a><a href="#guia">Guia</a></nav>
+ <button type="button" class="ib" id="bBusca" aria-label="Buscar no guia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></svg></button>
+ <button type="button" class="ib" id="bAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.6"/><circle cx="10" cy="17" r="2.6"/></svg></button>
+</header>
+<aside class="cvt" id="convite" aria-labelledby="cvT" hidden><div class="w"><img src="icones/icone-180.png" alt=""><h2 id="cvT">Coloque o app na Tela de Início</h2>
+ <ol><li><span>No Safari, toque em Compartilhar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 6.500L12 2.800l4 3.700M7 10H5.500v10.500h13V10H17"/></svg>. Se ele não aparecer, está no menu ao lado do endereço.</span></li><li><span>Escolha <strong>Adicionar à Tela de Início</strong>.</span></li><li><span>Deixe <strong>Abrir como app web</strong> ligado e toque em <strong>Adicionar</strong>.</span></li></ol>
+ <p class="nt">Abra uma vez pelo ícone com internet. Depois disso ele funciona até sem sinal.</p>
+ <div class="cvb"><button type="button" class="b s cvi" id="cvI">Instalar</button><button type="button" class="b s g" id="cvN">Agora não</button></div></div></aside>
+<main>
+
+<section id="v-inicio">
+ <div class="felt hero">
+  <div class="w">
+   <h1 id="tvH">Valete alto é favorito contra dois ases</h1>
+   <div class="tv">
+    <div class="duelo"><div id="tvA"></div><div id="tvB"></div></div>
+    <div class="placar" id="tvP" role="img" aria-label="Chance de ganhar de cada jogador"><div style="width:56%"><span>Você</span><b id="tvEA">56%</b></div><div><b id="tvEB">44%</b><span>Rival</span></div></div>
+    <div class="mesa5" id="tvM"></div>
+    <div class="sg" id="tvS"><button type="button" data-i="0" aria-pressed="false">Pré-flop</button><button type="button" data-i="1" aria-pressed="true">Flop</button><button type="button" data-i="2" aria-pressed="false">Turn</button><button type="button" data-i="3" aria-pressed="false">River</button></div>
+   </div>
+   <p class="tx"><span id="tvT">Quinze cartas dão a mão a quem ainda não tem nem um par.</span></p>
+   <div class="cta"><a class="b" href="#treino" data-t="misto">Treinar agora</a><a class="b g" href="#mesa">Jogar na mesa</a></div>
+   <button type="button" class="b g s" id="tvN" style="justify-self:start">Distribuir outra</button>
+  </div>
+ </div>
+ <div class="bl"><div class="w duas">
+  <div style="display:grid;gap:34px;align-content:start">
+   <div>
+    <h2>Hoje</h2>
+    <p class="hoje"><b id="hjN">0</b><span id="hjT">respostas hoje</span></p>
+    <div class="barra"><i id="hjB" style="width:0"></i></div>
+    <p class="nt" id="hjS"></p>
+   </div>
+   <div>
+    <h2>O que treinar agora</h2>
+    <ul class="hab" id="hab"></ul>
+    <a class="b g s" href="#treino" style="margin-top:14px">Ver os 13 treinos</a>
+   </div>
+  </div>
+  <div style="display:grid;gap:34px;align-content:start">
+   <div>
+    <h2>Mesa</h2>
+    <p id="msT"></p>
+    <div class="nums" id="msN"></div>
+    <a class="b" href="#mesa">Sentar na mesa</a>
+   </div>
+   <div>
+    <h2>Guia</h2>
+    <h3 id="cpT"></h3>
+    <p id="cpD" style="margin:.3em 0 1em"></p>
+    <a class="b" id="cpA" href="#guia">Começar o guia</a>
+    <p class="nt" id="cpN"></p>
+   </div>
+   <p class="sync" id="sync">Progresso salvo só neste aparelho.</p>
+  </div>
+ </div></div>
+</section>
+
+<section id="v-treino" hidden>
+ <div id="tr-home" class="pg"><div class="w">
+  <h1>Treinar</h1>
+  <p class="led">Perguntas novas a cada rodada, com a conta explicada depois de cada resposta. O treino misto puxa mais do que você erra.</p>
+  <div class="pp">
+   <button type="button" class="b" data-t="misto">Começar treino misto</button>
+   <button type="button" class="b g" data-t="erros" id="trE" hidden>Refazer erros</button>
+   <div class="sg" id="trN" role="group" aria-label="Perguntas por sessão" style="max-width:330px"><button type="button" data-n="5">5 perguntas</button><button type="button" data-n="10">10</button><button type="button" data-n="25">25</button></div>
+  </div>
+  <div class="grupos" id="trL"></div>
+ </div></div>
+ <div id="sess" hidden></div>
+</section>
+
+<section id="v-mesa" hidden>
+ <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Mesa</h1>
+ <div class="mesa">
+  <div class="felt cima">
+  <div class="mbar"><a class="b g s" href="#inicio">Sair</a><span id="mRes">Mão 1</span><button type="button" class="b g s" id="mRit" aria-label="Mudar o ritmo">1×</button><button type="button" class="ib" id="mAj" aria-label="Ajustes da mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.6"/><circle cx="10" cy="17" r="2.6"/></svg></button></div>
+  <div class="tab" id="tab"></div>
+  </div>
+  <div class="painel" id="painel" aria-live="polite"></div>
+ </div>
+ <div class="rev" id="rev" hidden></div>
+</section>
+
+<section id="v-ferramentas" hidden>
+ <nav class="fb" aria-label="Ferramentas"><div class="scroll"><a href="#equity">Equity</a><a href="#ranges">Ranges</a><a href="#apostas">Apostas</a><a href="#outs">Outs</a><a href="#pushfold">Push/fold</a><a href="#icm">ICM</a><a href="#banca-calc">Banca</a></div></nav>
+ <div class="pg"><div class="w">
+
+  <div class="fer" id="t-equity" hidden>
+   <h1>Equity</h1>
+   <p class="led">Escolha cartas ou ranges, monte o board e veja quem ganha com que frequência.</p>
+   <div class="topo-eq"><p id="eAv" hidden></p><div id="eR"><div class="eqb"></div><p class="nt" id="eMet"></p></div></div>
+   <div class="cols e" style="margin-top:0">
+    <div>
+     <div id="eJ"></div>
+     <div class="jg"><h3>Board</h3><div id="eB"></div></div>
+     <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="b s g" id="eMais">Adicionar rival</button><button type="button" class="b s g" id="eLimpa">Limpar board</button><button type="button" class="b s g" id="eSort">Sortear flop</button></div>
+    </div>
+    <div>
+     <div id="eD"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-ranges" hidden>
+   <h1>Ranges</h1>
+   <p class="led">Cash 6-max a 100 BB. Toque numa mão para ver o detalhe, ou treine a situação que está na tela.</p>
+   <div class="cols e">
+    <div>
+     <div class="sg" id="rM" data-g="m"><button type="button" data-v="abrir">Abrir</button><button type="button" data-v="open">Contra open</button><button type="button" data-v="3bet">Contra 3-bet</button></div>
+     <div id="rC" style="display:grid;gap:10px;margin:12px 0"></div>
+     <h2 id="rT" style="font-size:23px;margin:16px 0 10px"></h2>
+     <div class="gr" id="rG"></div>
+     <div id="rL"></div>
+    </div>
+    <div>
+     <div class="res" id="rF" style="margin-top:0"></div>
+     <p class="nt" id="rNota"></p>
+     <p id="rI" class="ex" style="margin:16px 0" aria-live="polite"></p>
+     <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="b s" id="rTr" data-t="abrir">Treinar esta situação</button><button type="button" class="b s g" id="rCp">Copiar range</button></div>
+     <p class="nt">São simplificações de estudo, calibradas por frequências publicadas, e não a saída de um solver. Mãos de duas cores são de fronteira: as duas ações valem quase o mesmo. O texto copiado funciona em Equilab, Flopzilla e na maioria dos solvers.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-apostas" hidden>
+   <h1>Apostas</h1>
+   <p class="led">As quatro contas que decidem quase toda mão.</p>
+   <div class="cols">
+    <div class="blc"><h3>Vale pagar?</h3><div class="cp"><label>Pote antes da aposta<input id="pPot" type="number" min="0" step="any" value="100" inputmode="decimal"></label><label>Aposta do rival<input id="pBet" type="number" min="0" step="any" value="50" inputmode="decimal"></label><label>Sua equity (%)<input id="pEq" type="number" min="0" max="100" step="any" value="30" inputmode="decimal"></label></div><div class="res" id="pOut"></div><p class="nt" id="pTxt"></p></div>
+    <div class="blc"><h3>Vale blefar?</h3><div class="cp"><label>Pote<input id="bPot" type="number" min="0" step="any" value="100" inputmode="decimal"></label><label>Sua aposta<input id="bBet" type="number" min="0" step="any" value="75" inputmode="decimal"></label><label>Ele folda (%)<input id="bF" type="number" min="0" max="100" step="any" value="40" inputmode="decimal"></label><label>Equity se pagar (%)<input id="bEq" type="number" min="0" max="100" step="any" value="20" inputmode="decimal"></label></div><div class="res" id="bOut2"></div><p class="nt" id="bTxt"></p></div>
+    <div class="blc"><h3>O draw se paga no turn?</h3><div class="cp"><label>Pote antes da aposta<input id="iPot" type="number" min="0" step="any" value="100" inputmode="decimal"></label><label>Aposta do rival<input id="iBet" type="number" min="0" step="any" value="50" inputmode="decimal"></label><label>Seus outs<input id="iOut" type="number" min="0" max="40" value="9" inputmode="numeric"></label></div><div class="res" id="iOutR"></div><p class="nt" id="iTxt"></p></div>
+    <div class="blc"><h3>Como colocar o stack inteiro?</h3><div class="cp"><label>Pote<input id="sPot" type="number" min="0" step="any" value="5.5" inputmode="decimal"></label><label>Stack efetivo<input id="sSt" type="number" min="0" step="any" value="97.5" inputmode="decimal"></label><label style="grid-column:span 2">Ruas que faltam<select id="sN"><option value="3">3 (flop, turn e river)</option><option value="2">2 (turn e river)</option><option value="1">1 (river)</option></select></label></div><div class="res" id="sOut"></div><p class="nt" id="sTxt"></p></div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-outs" hidden>
+   <h1>Outs</h1>
+   <p class="led">De número de cartas boas para chance de acertar.</p>
+   <div class="cols">
+    <div><div class="cp"><label>Outs<input id="oOuts" type="number" min="1" max="30" value="9" inputmode="numeric"></label><label>Você está no<select id="oSt"><option value="f">Flop, faltam 2 cartas</option><option value="t">Turn, falta 1 carta</option></select></label></div><div class="res" id="oOut"></div><p class="nt">Gutshot 4, duas overcards 6, sequência aberta 8, flush draw 9, flush draw com gutshot 12, flush draw com sequência aberta 15.</p></div>
+    <div class="scroll"><table class="num" id="oTab"><thead><tr><th>Outs</th><th>Flop ao turn</th><th>Turn ao river</th><th>Flop ao river</th></tr></thead><tbody></tbody></table></div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-pushfold" hidden>
+   <h1>Push/fold</h1>
+   <p class="led">Equilíbrio de Nash entre small blind e big blind, em fichas. Fora dos blinds e perto da bolha, jogue mais apertado.</p>
+   <div class="cols e">
+    <div><div class="cp"><label>Quem decide<select id="nMode"><option value="p">SB: all-in ou fold</option><option value="c">BB: pagar ou foldar</option></select></label><label>Ante<select id="nAnte"><option value="n">Sem ante</option><option value="a">BB ante de 1 BB</option></select></label></div><label style="margin-top:14px"><span>Stack efetivo: <output id="nSv">10</output> BB</span><input id="nS" type="range" min="1" max="20" step="0.5" value="10"></label><label class="ck"><input id="nNum" type="checkbox"><span>Mostrar até quantos BB cada mão entra</span></label><div class="gr" id="nG"></div><p class="leg"><span><i class="a1"></i>entra</span><span><i></i>folda</span></p></div>
+    <div><div class="res" id="nOut" style="margin-top:0"></div><p class="nt">Toque numa mão para ver o limite dela. 20+ quer dizer que entra com qualquer stack até 20 BB.</p>
+     <div class="blc" style="margin-top:26px"><h3>Quanto tempo você aguenta</h3><div class="cp"><label>Seu stack<input id="mSt" type="number" min="0" step="any" value="24000" inputmode="numeric"></label><label>Big blind<input id="mBB" type="number" min="0" step="any" value="2000" inputmode="numeric"></label><label>Total de antes por mão<input id="mAn" type="number" min="0" step="any" value="2000" inputmode="numeric"></label></div><div class="res" id="mOut"></div><p class="nt" id="mTxt"></p></div></div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-icm" hidden>
+   <h1>ICM</h1>
+   <p class="led">O que cada stack vale em prêmio, e quanta equity um all-in exige perto do dinheiro.</p>
+   <div class="cols">
+    <div><div class="cp"><label style="grid-column:1/-1">Stacks, separados por espaço<input id="cSt" type="text" value="4000 2000 2000 2000" inputmode="text" autocomplete="off"></label><label>Prêmios, do 1º em diante<input id="cPay" type="text" value="50 30 20" inputmode="text" autocomplete="off"></label><label>Quem decide<select id="cH"></select></label><label>All-in de<select id="cV"></select></label></div><div class="res" id="cOut"></div><p class="nt">Em fichas, um all-in do mesmo tamanho pede 50%. Blinds e antes ficam fora desta conta.</p></div>
+    <div><h3 style="margin-bottom:8px">Valor de cada stack</h3><div class="scroll"><table class="num" id="cTab"></table></div><p class="nt">O chip chop garante o último prêmio a todos e divide o resto pelas fichas.</p></div>
+    <div class="blc" style="grid-column:1/-1"><h3>Equity exigida em cada confronto</h3><div class="scroll"><table class="num" id="cBf" style="min-width:420px"></table></div><p class="nt">Quanto mais vermelho, mais caro pagar o all-in daquele jogador.</p></div>
+   </div>
+  </div>
+
+  <div class="fer" id="t-banca-calc" hidden>
+   <h1>Banca</h1>
+   <p class="led">Quanto a sorte balança o seu resultado, e que banca aguenta.</p>
+   <div class="cols">
+    <div><div class="cp"><label>Winrate (bb/100)<input id="bWr" type="number" step="any" value="3" inputmode="text"></label><label>Desvio padrão (bb/100)<input id="bSd" type="number" step="any" min="1" value="90" inputmode="decimal"></label><label>Banca, em buy-ins de 100 BB<input id="bBi" type="number" step="any" min="0" value="30" inputmode="decimal"></label></div><div class="res" id="bOut"></div><p class="nt" id="bTx"></p><p class="nt">Desvio de 90 é típico de 6-max No-Limit. O seu aparece no tracker.</p></div>
+    <div><div class="cp"><label>Mãos jogadas<select id="vN"><option value="20000">20 mil</option><option value="50000">50 mil</option><option value="100000" selected>100 mil</option><option value="250000">250 mil</option></select></label><button type="button" class="b s" id="vGo" style="align-self:end">Simular de novo</button></div><div class="res" id="vK"></div></div>
+    <div style="grid-column:1/-1"><div class="vw"><svg id="vSvg" role="img" aria-label="Vinte e quatro trajetórias simuladas de resultado em big blinds"></svg><div class="tip" id="vTip" hidden></div></div><p class="nt">24 carreiras simuladas do mesmo jogador, com sorte normal. Tracejado: o esperado. Faixa: onde caem 95% dos resultados.</p></div>
+   </div>
+  </div>
+
+ </div></div>
+</section>
+
+<section id="v-guia" hidden>
+ <div class="pg" id="g-idx"><div class="w"><h1>Guia</h1><p class="led">Dezoito capítulos, na ordem em que vale aprender. Cada um leva a um treino do mesmo tema.</p><ol class="idx" id="gLista"></ol></div></div>
+
+ <article class="cap" id="c-regras" data-d="Como a mão anda, ações, side pot e regras ao vivo" data-tr="ganha" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Regras do Texas Hold'em No-Limit</h1><p>Cada jogador recebe duas cartas fechadas e cinco cartas comunitárias vão à mesa. Vence o melhor jogo de cinco cartas formado com quaisquer das sete, ou quem fizer todos os outros desistirem antes.</p></div></header>
+ <div class="w cc">
+<ol class="flx">
+   <li data-n="1"><b>Blinds e antes</b>Small blind (½) e big blind (1) são obrigatórios; em torneios entra o ante.<small>Postados antes das cartas</small></li>
+   <li data-n="2"><b>Pré-flop</b>Duas cartas para cada um, primeira rodada de apostas.<small>Começa no UTG, termina no BB</small></li>
+   <li data-n="3"><b>Flop</b>Três cartas comunitárias, nova rodada.<small>Começa no primeiro ativo à esquerda do botão</small></li>
+   <li data-n="4"><b>Turn</b>Quarta carta comunitária, nova rodada.<small>Mesma ordem do flop</small></li>
+   <li data-n="5"><b>River</b>Quinta carta, última rodada de apostas.<small>Mesma ordem do flop</small></li>
+   <li data-n="6"><b>Showdown</b>Quem chegou mostra; o melhor jogo leva o pote.<small>O último agressor mostra primeiro</small></li>
+  </ol>
+  <div class="g2">
+   <div>
+    <h3>Ações</h3>
+    <dl class="dc2">
+     <div><dt>Fold</dt><dd>Desiste da mão e do que já colocou no pote.</dd></div>
+     <div><dt>Check</dt><dd>Passa a vez sem apostar; só possível se ninguém apostou na rodada.</dd></div>
+     <div><dt>Bet</dt><dd>Primeira aposta da rodada; mínimo de 1 big blind.</dd></div>
+     <div><dt>Call</dt><dd>Iguala a aposta atual.</dd></div>
+     <div><dt>Raise</dt><dd>Aumenta pelo menos o valor do último aumento. Blinds 1/2, open para 6 (aumento de 4): o próximo raise mínimo vai a 10.</dd></div>
+     <div><dt>All-in</dt><dd>Coloca todas as fichas. No-limit permite isso a qualquer momento; só vale o que está na mesa.</dd></div>
+    </dl>
+   </div>
+   <div>
+    <h3>Detalhes que decidem potes</h3>
+    <ul>
+     <li><strong>Side pot:</strong> quem está all-in só disputa o que conseguiu igualar. A all-in com 50 e B e C com 200: pote principal de 150 entre os três, o resto num pote paralelo entre B e C.</li>
+     <li><strong>All-in incompleto:</strong> um all-in menor que um raise completo não reabre a ação para quem já agiu (regra usual de sites e torneios).</li>
+     <li><strong>Empate:</strong> pote dividido; a ficha ímpar costuma ir para o primeiro jogador à esquerda do botão. Naipes nunca desempatam.</li>
+     <li><strong>Heads-up:</strong> o botão é o small blind; age primeiro no pré-flop e por último depois do flop.</li>
+     <li><strong>BB ante:</strong> o big blind paga o ante da mesa inteira (normalmente 1 BB). É o formato padrão em torneios atuais.</li>
+     <li><strong>Ao vivo:</strong> anúncio verbal vale como ação; colocar fichas em viagens sem anunciar (string bet) não vale como raise; uma ficha grande sem anúncio é só call; mostre as duas cartas para ganhar o pote; proteja suas cartas e aja na sua vez.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-ranking" data-d="Da carta alta ao royal, com a frequência exata de cada uma" data-tr="ganha" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Ranking das mãos</h1><p>Do melhor para o pior. A barra mostra com que frequência cada jogo é a melhor mão de cinco entre sete cartas (as suas duas e as cinco da mesa): carta alta, com 17,4%, é mais rara que dois pares.</p></div></header>
+ <div class="w cc">
+<div id="hands">
+   <div class="mr"><div><b>Royal flush</b><br><span class="k s">A<i>♠</i></span><span class="k s">K<i>♠</i></span><span class="k s">Q<i>♠</i></span><span class="k s">J<i>♠</i></span><span class="k s">T<i>♠</i></span></div><p>A, K, Q, J e 10 do mesmo naipe. Só empata com outro royal.</p><div class="fq"><i style="width:.007%"></i><span>0,0032% <small>1 em 30.940</small></span></div></div>
+   <div class="mr"><div><b>Straight flush</b><br><span class="k h">9<i>♥</i></span><span class="k h">8<i>♥</i></span><span class="k h">7<i>♥</i></span><span class="k h">6<i>♥</i></span><span class="k h">5<i>♥</i></span></div><p>Cinco em sequência do mesmo naipe; vence a mais alta. A-2-3-4-5 do mesmo naipe é a menor.</p><div class="fq"><i style="width:.064%"></i><span>0,028% <small>1 em 3.591</small></span></div></div>
+   <div class="mr"><div><b>Quadra</b><br><span class="k c">Q<i>♣</i></span><span class="k d">Q<i>♦</i></span><span class="k h">Q<i>♥</i></span><span class="k s">Q<i>♠</i></span><span class="k d">7<i>♦</i></span></div><p>Quatro cartas iguais; empate decidido pelo kicker.</p><div class="fq"><i style="width:.38%"></i><span>0,17% <small>1 em 595</small></span></div></div>
+   <div class="mr"><div><b>Full house</b><br><span class="k s">8<i>♠</i></span><span class="k h">8<i>♥</i></span><span class="k d">8<i>♦</i></span><span class="k c">K<i>♣</i></span><span class="k s">K<i>♠</i></span></div><p>Trinca + par. Compara primeiro a trinca, depois o par.</p><div class="fq"><i style="width:5.92%"></i><span>2,60% <small>1 em 38,5</small></span></div></div>
+   <div class="mr"><div><b>Flush</b><br><span class="k d">A<i>♦</i></span><span class="k d">J<i>♦</i></span><span class="k d">9<i>♦</i></span><span class="k d">6<i>♦</i></span><span class="k d">2<i>♦</i></span></div><p>Cinco do mesmo naipe. Compara carta a carta, da mais alta para baixo.</p><div class="fq"><i style="width:6.9%"></i><span>3,03% <small>1 em 33</small></span></div></div>
+   <div class="mr"><div><b>Sequência (straight)</b><br><span class="k c">9<i>♣</i></span><span class="k d">8<i>♦</i></span><span class="k s">7<i>♠</i></span><span class="k h">6<i>♥</i></span><span class="k c">5<i>♣</i></span></div><p>Cinco em sequência. O ás vale alto (A-K-Q-J-T) ou baixo (5-4-3-2-A, a "wheel"); não dá a volta: Q-K-A-2-3 não é sequência.</p><div class="fq"><i style="width:10.54%"></i><span>4,62% <small>1 em 21,6</small></span></div></div>
+   <div class="mr"><div><b>Trinca</b><br><span class="k s">7<i>♠</i></span><span class="k h">7<i>♥</i></span><span class="k d">7<i>♦</i></span><span class="k c">K<i>♣</i></span><span class="k s">2<i>♠</i></span></div><p>Três iguais. Com par na mão é "set" (escondido); com uma carta sua e par na mesa é "trips".</p><div class="fq"><i style="width:11.02%"></i><span>4,83% <small>1 em 20,7</small></span></div></div>
+   <div class="mr"><div><b>Dois pares</b><br><span class="k s">J<i>♠</i></span><span class="k d">J<i>♦</i></span><span class="k c">4<i>♣</i></span><span class="k h">4<i>♥</i></span><span class="k s">A<i>♠</i></span></div><p>Compara o par maior, depois o menor, depois o kicker.</p><div class="fq"><i style="width:53.61%"></i><span>23,5% <small>1 em 4,3</small></span></div></div>
+   <div class="mr"><div><b>Um par</b><br><span class="k h">T<i>♥</i></span><span class="k c">T<i>♣</i></span><span class="k d">A<i>♦</i></span><span class="k s">8<i>♠</i></span><span class="k c">3<i>♣</i></span></div><p>Um par e três kickers, comparados em ordem.</p><div class="fq"><i style="width:100%"></i><span>43,8% <small>1 em 2,3</small></span></div></div>
+   <div class="mr"><div><b>Carta alta</b><br><span class="k c">A<i>♣</i></span><span class="k d">Q<i>♦</i></span><span class="k h">8<i>♥</i></span><span class="k s">5<i>♠</i></span><span class="k c">3<i>♣</i></span></div><p>Nenhuma combinação: comparam-se as cinco cartas, da mais alta para a mais baixa.</p><div class="fq"><i style="width:39.73%"></i><span>17,4% <small>1 em 5,7</small></span></div></div>
+  </div>
+  <p class="nt">Frequências exatas sobre as 133.784.560 combinações de 7 cartas. "T" é o 10. Se o melhor jogo possível estiver todo na mesa ("a mesa joga"), quem não o superar divide o pote.</p>
+ </div>
+ </article>
+
+ <article class="cap" id="c-posicoes" data-d="Por que agir por último vale dinheiro" data-tr="abrir" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Posição é dinheiro</h1><p>Quem age por último vê o que os outros fizeram, controla o tamanho do pote e transforma mais da sua equity em fichas. Por isso o range de abertura cresce a cada lugar mais perto do botão.</p></div></header>
+ <div class="w cc">
+<div class="pos">
+   <svg viewBox="0 0 360 292" role="img" aria-label="Mesa de nove lugares com as posições e o percentual aproximado de mãos abertas em cada uma">
+    <ellipse cx="180" cy="146" rx="132" ry="82" fill="#2b2326"/><ellipse cx="180" cy="146" rx="120" ry="71" fill="#5e0b18"/><ellipse cx="180" cy="140" rx="92" ry="48" fill="#741124" opacity=".7"/>
+    <text x="180" y="138" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">Ação pré-flop</text>
+    <text x="180" y="157" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="13" fill="#f3dfe2">UTG → … → BB</text>
+    <circle cx="214" cy="214" r="10" fill="#fbf8f4" stroke="#18130f"/><text x="214" y="218.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="12" font-weight="700" fill="#18130f">D</text>
+    <g font-family="Archivo,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+     <g fill="#f6f1ec" stroke="#18130f33"><rect x="18" y="66" width="64" height="40" rx="12"/><rect x="97" y="18" width="64" height="40" rx="12"/><rect x="199" y="18" width="64" height="40" rx="12"/></g>
+     <g fill="#f2c3cb" stroke="#18130f33"><rect x="278" y="66" width="64" height="40" rx="12"/><rect x="296" y="139" width="64" height="40" rx="12"/></g>
+     <g fill="#c8102e"><rect x="244" y="203" width="64" height="40" rx="12"/><rect x="148" y="228" width="64" height="40" rx="12"/></g>
+     <g fill="#3a3236"><rect x="52" y="203" width="64" height="40" rx="12"/><rect x="0" y="139" width="64" height="40" rx="12"/></g>
+     <g font-size="14" fill="#18130f"><text x="50" y="84">UTG</text><text x="129" y="36">UTG+1</text><text x="231" y="36">UTG+2</text><text x="310" y="84">LJ</text><text x="328" y="157">HJ</text></g>
+     <g font-size="13" font-weight="400" fill="#4a423c"><text x="50" y="100">14%</text><text x="129" y="52">16%</text><text x="231" y="52">17%</text><text x="310" y="100">19%</text><text x="328" y="173">24%</text></g>
+     <g fill="#fff"><text x="276" y="221" font-size="14">CO</text><text x="180" y="246" font-size="14">BTN</text><text x="84" y="221" font-size="14">SB</text><text x="32" y="157" font-size="14">BB</text></g>
+     <g fill="#fff" font-size="13" font-weight="400"><text x="276" y="237">29%</text><text x="180" y="262">46%</text><text x="84" y="237">43%</text><text x="32" y="173">defende</text></g>
+    </g>
+   </svg>
+   <div>
+    
+    <ul>
+     <li><strong>Iniciais</strong> (UTG, UTG+1, UTG+2): muitos jogadores atrás; abra só mãos fortes.</li>
+     <li><strong>Médias</strong> (LJ, HJ): abre-se mais; no 6-max o LJ é chamado de UTG.</li>
+     <li><strong>Finais</strong> (CO, BTN): as posições mais lucrativas; o botão age por último em todas as ruas depois do flop.</li>
+     <li><strong>Blinds</strong> (SB, BB): perdem dinheiro no longo prazo até para os melhores: a meta é perder menos. O BB defende muito porque já pagou 1 BB e recebe odds.</li>
+     <li><strong>IP / OOP:</strong> em posição (age depois) ou fora de posição (age antes) depois do flop.</li>
+    </ul>
+    <p class="nt">Percentual de mãos que cada posição abre em mesa cheia, cash a 100 BB, pelas <a href="#ranges">cartas de range</a> deste guia. Depois do flop, a ação começa no primeiro jogador ativo à esquerda do botão.</p>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-matematica" data-d="EV, combos, outs, pot odds, MDF, SPR e as probabilidades" data-tr="odds" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>A matemática que decide o longo prazo</h1><p>Poker é uma sequência de apostas com informação incompleta. Cada decisão tem um valor esperado (EV); o campeão escolhe a de maior EV e deixa a variância fazer o resto.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>Valor esperado: a única régua</h3>
+    <p class="fm">EV = Σ probabilidade × resultado</p>
+    <p>Pote de 100, rival aposta 50 e você tem 30% de equity. Pagando: ganha 150 em 30% das vezes e perde 50 em 70%. EV = 0,30 × 150 − 0,70 × 50 = <strong>+10</strong>. O call é lucrativo mesmo perdendo a maioria das vezes.</p>
+    <p>Pelo teorema fundamental de Sklansky, você ganha toda vez que o rival joga diferente de como jogaria se visse suas cartas, e perde quando é você quem erra assim. Resultado de uma mão não diz se a decisão foi boa; o EV diz.</p>
+   </div>
+   <div>
+    <h3>Pense em combos, não em mãos</h3>
+    <ul>
+     <li>1.326 combinações iniciais, agrupadas em 169 mãos: 13 pares × 6 combos, 78 suited × 4 e 78 offsuit × 12.</li>
+     <li>Mão não pareada (ex.: AK) tem 16 combos: 4 suited + 12 offsuit. Com uma das cartas bloqueada sobram 12; com um ás e um rei visíveis, 9.</li>
+     <li>Par tem 6 combos; 3 se uma carta do valor estiver visível; 1 se duas.</li>
+     <li><strong>Exemplo:</strong> board <span class="k s">K<i>♠</i></span><span class="k d">7<i>♦</i></span><span class="k c">2<i>♣</i></span>, você tem <span class="k h">A<i>♥</i></span><span class="k h">Q<i>♥</i></span>. Valor do rival: sets (KK, 77, 22: 3 + 3 + 3 = 9), AK (3 ases × 3 reis = 9) e AA (3) = <strong>21 combos</strong>. Seu <span class="k h">A<i>♥</i></span> tirou 6 combos de valor do range dele (eram 27). Isso é um blocker.</li>
+    </ul>
+   </div>
+  </div>
+  <h3>Outs e equity</h3>
+  <p>Out é a carta que transforma sua mão na vencedora. Com uma carta por vir, a chance é outs ÷ cartas não vistas (47 no flop, 46 no turn). Do flop ao river (só quando não haverá mais apostas, como num all-in) use a conta de duas cartas.</p>
+    <p><strong>Atalho:</strong> outs × 2 para uma carta; outs × 4 para duas. Acima de 8 outs, desconte: 4 × outs − (outs − 8). Desconte também outs "sujos", os que completam jogo melhor para o rival (ex.: a carta do seu flush que pareia a mesa quando ele tem set).</p>
+    <table class="num">
+     <thead><tr><th>Draw</th><th>Outs</th><th>Até o river</th></tr></thead>
+     <tbody>
+      <tr><td>Flush draw + sequência aberta</td><td>15</td><td>54%</td></tr>
+      <tr><td>Flush draw + gutshot ou + overcard</td><td>12</td><td>45%</td></tr>
+      <tr><td>Flush draw</td><td>9</td><td>35%</td></tr>
+      <tr><td>Sequência aberta (OESD) ou double gutter</td><td>8</td><td>31,5%</td></tr>
+      <tr><td>Set → full house ou quadra</td><td>7 (10 no river)</td><td>33,4%</td></tr>
+      <tr><td>Duas overcards</td><td>6</td><td>24%</td></tr>
+      <tr><td>Um par → dois pares ou trinca</td><td>5</td><td>20,4%</td></tr>
+      <tr><td>Gutshot / dois pares → full</td><td>4</td><td>16,5%</td></tr>
+      <tr><td>Par na mão → set</td><td>2</td><td>8,4%</td></tr>
+     </tbody>
+    </table>
+  <p class="nt">Para qualquer número de outs, a <a href="#outs">calculadora de outs</a> dá a conta exata.</p><h3>Pot odds, MDF e quanto blefar</h3>
+  <p class="fm">Equity para pagar = aposta ÷ (pote + 2 × aposta)</p>
+    <p>Rival aposta meio pote (50 em 100): você paga 50 para um pote final de 200 e precisa de 25%. Em odds: o pote oferece 150 para 50, ou 3:1.</p>
+    <p><strong>MDF</strong> (frequência mínima de defesa) = pote ÷ (pote + aposta): defender menos que isso deixa qualquer blefe do rival automaticamente lucrativo. <strong>Alpha</strong> = aposta ÷ (pote + aposta): quanto o rival precisa foldar para seu blefe puro empatar. No river, um range polarizado equilibrado tem blefes na mesma proporção da equity que o rival precisa para pagar.</p>
+    <table class="num">
+     <thead><tr><th>Aposta (× pote)</th><th>Equity p/ pagar = % de blefes</th><th>MDF</th><th>Alpha</th></tr></thead>
+     <tbody>
+      <tr><td>¼</td><td>16,7%</td><td>80%</td><td>20%</td></tr>
+      <tr><td>⅓</td><td>20%</td><td>75%</td><td>25%</td></tr>
+      <tr><td>½</td><td>25%</td><td>66,7%</td><td>33,3%</td></tr>
+      <tr><td>⅔</td><td>28,6%</td><td>60%</td><td>40%</td></tr>
+      <tr><td>¾</td><td>30%</td><td>57,1%</td><td>42,9%</td></tr>
+      <tr><td>1 (pote)</td><td>33,3%</td><td>50%</td><td>50%</td></tr>
+      <tr><td>1,5</td><td>37,5%</td><td>40%</td><td>60%</td></tr>
+      <tr><td>2</td><td>40%</td><td>33,3%</td><td>66,7%</td></tr>
+      <tr><td>3</td><td>42,9%</td><td>25%</td><td>75%</td></tr>
+     </tbody>
+    </table>
+    <p class="nt">MDF é referência teórica contra rivais equilibrados e vale para o range inteiro ao longo das ruas. Contra quem blefa pouco, folde mais; contra quem blefa demais, defenda mais. Faça as suas contas em <a href="#apostas">Apostas</a>.</p>
+  <div class="g2">
+   <div>
+    <h3>Implied odds e reverse implied odds</h3>
+    <p>Sem odds diretas, pague quando o que você ganhará nas ruas seguintes compensa. Valor extra necessário quando acertar: <strong>X ≥ (1 − e) ÷ e × call − pote atual</strong>.</p>
+    <p>Pote de 100 no turn, rival aposta 50, você tem gutshot (4 outs: e = 4/46 = 8,7%). X ≥ 10,5 × 50 − 150 = <strong>375</strong>: só pague se, quando acertar, for tirar em média mais 375, o que é raro. Para set mining (11,8% de flopar set), a regra prática é ter stacks efetivos de 15 a 20 vezes o valor do call.</p>
+    <p><em>Reverse implied odds</em> é o oposto: acertar e mesmo assim perder muito: flush baixo contra flush maior, top pair com kicker fraco, sequência pela ponta baixa.</p>
+   </div>
+   <div>
+    <h3>Fold equity e semiblefe</h3>
+    <p class="fm">EV(aposta) = f × P + (1 − f) × [e × (P + 2B) − B]</p>
+    <p>f = frequência de fold do rival, P = pote, B = aposta, e = sua equity quando pago. Turn, pote 100, você aposta 100 com flush draw (9/46 = 19,6% contra mão feita): basta o rival foldar <strong>29%</strong> para lucrar, contra 50% de um blefe sem equity. Por isso draws fortes são os melhores blefes.</p>
+   </div>
+  </div>
+  <div class="g2">
+   <div>
+    <h3>SPR: quanto do stack está em jogo</h3>
+    <p>SPR = stack efetivo ÷ pote no flop. Ele define quais mãos podem ir all-in sem drama.</p>
+    <ul>
+     <li><strong>SPR até 3:</strong> top pair forte e overpairs normalmente vão all-in.</li>
+     <li><strong>SPR 4 a 8:</strong> decisões de comprometimento; planeje as ruas.</li>
+     <li><strong>SPR 10+:</strong> top pair vira mão de controle de pote; sets, dois pares e draws fortes buscam o stack.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Tamanho geométrico</h3>
+    <p>Para colocar o stack inteiro em n ruas com a mesma fração do pote: <strong>b = ((1 + 2S/P)<sup>1/n</sup> − 1) ÷ 2</strong>.</p>
+    <p>Pote de raise simples a 100 BB (pote 5,5, stack 97,5): precisa de <strong>116% do pote</strong> por rua em três ruas. Por isso stacks só entram com overbets ou raises. Pote de 3-bet (pote 17,5, stack 92): <strong>63%</strong> por rua bastam.</p>
+   </div>
+  </div>
+  <h3>Probabilidades para saber de cor</h3>
+  <div class="scroll">
+  <table class="num">
+   <thead><tr><th>Situação</th><th>Probabilidade</th><th>≈ 1 em</th></tr></thead>
+   <tbody>
+    <tr><td>Receber um par</td><td>5,88%</td><td>17</td></tr>
+    <tr><td>Receber um par específico (ex.: AA)</td><td>0,45%</td><td>221</td></tr>
+    <tr><td>Receber AA ou KK</td><td>0,90%</td><td>110</td></tr>
+    <tr><td>Receber AK (suited ou não)</td><td>1,21%</td><td>83</td></tr>
+    <tr><td>Receber mão suited</td><td>23,5%</td><td>4,3</td></tr>
+    <tr><td>Com par na mão: set ou melhor no flop</td><td>11,8%</td><td>8,5</td></tr>
+    <tr><td>Com par na mão: set ou melhor até o river</td><td>19,2%</td><td>5,2</td></tr>
+    <tr><td>Com suited: flush no flop</td><td>0,84%</td><td>119</td></tr>
+    <tr><td>Com suited: flush draw no flop</td><td>10,9%</td><td>9,1</td></tr>
+    <tr><td>Com suited: flush até o river</td><td>6,4%</td><td>15,6</td></tr>
+    <tr><td>Mão não pareada: par ou melhor no flop</td><td>32,4%</td><td>3,1</td></tr>
+    <tr><td>Mão não pareada: dois pares ou trinca no flop</td><td>3,5%</td><td>29</td></tr>
+    <tr><td>Conector suited (ex.: 76s): sequência no flop</td><td>1,31%</td><td>76</td></tr>
+    <tr><td>Conector suited: 8 outs de sequência no flop</td><td>9,7%</td><td>10</td></tr>
+    <tr><td>Conector suited: combo draw (flush draw + draw de sequência)</td><td>3,35%</td><td>30</td></tr>
+    <tr><td>Conector suited: par, flush draw, 8 outs ou melhor no flop</td><td>50,6%</td><td>2</td></tr>
+    <tr><td>Com KK: ás no flop</td><td>22,6%</td><td>4,4</td></tr>
+    <tr><td>Com QQ: overcard (A ou K) no flop</td><td>41,4%</td><td>2,4</td></tr>
+    <tr><td>Com JJ: overcard no flop</td><td>57,0%</td><td>1,8</td></tr>
+    <tr><td>Flop monotone (um só naipe)</td><td>5,2%</td><td>19</td></tr>
+    <tr><td>Flop rainbow (três naipes)</td><td>39,8%</td><td>2,5</td></tr>
+    <tr><td>Flop pareado</td><td>17,2%</td><td>5,8</td></tr>
+    <tr><td>Mesa com ao menos um par até o river</td><td>49,3%</td><td>2</td></tr>
+    <tr><td>Com KK, algum dos 8 rivais ter AA</td><td>≈ 3,9%</td><td>26</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="nt">Calculado por combinatória exata (os números de conectores, por enumeração de todos os 19.600 flops). Probabilidades de textura do flop desconsideram suas cartas.</p>
+  <h3>Equity pré-flop: os confrontos clássicos</h3>
+  <div class="g2">
+   <div class="bars" id="match">
+    <div class="bar"><span>AA × KK</span><i style="width:82%"></i><span>82,0%</span></div>
+    <div class="bar"><span>AA × AKo</span><i style="width:93.1%"></i><span>93,1%</span></div>
+    <div class="bar"><span>AA × 76s</span><i style="width:77.7%"></i><span>77,7%</span></div>
+    <div class="bar"><span>KK × AKo</span><i style="width:69.8%"></i><span>69,8%</span></div>
+    <div class="bar"><span>QQ × AKo</span><i style="width:56.7%"></i><span>56,7%</span></div>
+    <div class="bar"><span>QQ × AKs</span><i style="width:54%"></i><span>54,0%</span></div>
+    <div class="bar"><span>22 × AKo</span><i style="width:52.6%"></i><span>52,6%</span></div>
+    <div class="bar"><span>22 × AKs</span><i style="width:49.9%"></i><span>49,9%</span></div>
+    <div class="bar"><span>TT × 99</span><i style="width:82%"></i><span>82,0%</span></div>
+    <div class="bar"><span>99 × A8o</span><i style="width:71.2%"></i><span>71,2%</span></div>
+    <div class="bar"><span>AKo × AQo</span><i style="width:74.3%"></i><span>74,3%</span></div>
+    <div class="bar"><span>AKo × KQo</span><i style="width:74.7%"></i><span>74,7%</span></div>
+    <div class="bar"><span>AKo × QJo</span><i style="width:65%"></i><span>65,0%</span></div>
+    <div class="bar"><span>AKo × JTs</span><i style="width:59.3%"></i><span>59,3%</span></div>
+    <div class="bar"><span>AKo × 76s</span><i style="width:58.3%"></i><span>58,3%</span></div>
+    <div class="bar"><span>KQo × JTs</span><i style="width:60.9%"></i><span>60,9%</span></div>
+    <div class="bar"><span>A9o × KQo</span><i style="width:58.1%"></i><span>58,1%</span></div>
+    <div class="bar"><span>AKs × AKo</span><i style="width:52.4%"></i><span>52,4%</span></div>
+   </div>
+   <div>
+    <p><strong>Regras de bolso</strong> (equity da primeira mão, all-in pré-flop):</p>
+    <ul>
+     <li>Par contra duas cartas maiores: 52–57%, a famosa "moeda".</li>
+     <li>Par contra uma carta maior e uma menor: cerca de 70%.</li>
+     <li>Par maior contra par menor: cerca de 80%.</li>
+     <li>Dominação (uma carta igual, kicker melhor): 70–75%.</li>
+     <li>Duas cartas altas contra duas baixas: 58–65%.</li>
+     <li>Ser suited vale cerca de 2 a 3 pontos de equity.</li>
+    </ul>
+    <p class="nt">Equities calculadas para este guia com 150 mil simulações por confronto (margem ≈ ±0,3 ponto), já descontando as cartas bloqueadas; empates contam meio. Para outras mãos, use a <a href="#equity">calculadora de equity</a>.</p>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-preflop" data-d="Ranges por posição, 3-bet, defesa dos blinds e squeeze" data-tr="defender" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Pré-flop: jogue ranges, não mãos</h1><p>A maior parte do lucro e do prejuízo é decidida antes do flop: em que posição você entra, com que mãos e com que tamanho. Abra aumentando, aperte nas primeiras posições e alargue no botão.</p></div></header>
+ <div class="w cc">
+<h3>Princípios</h3>
+    <ul>
+     <li><strong>Entre aumentando.</strong> Limp como primeiro a entrar quase nunca é a melhor jogada em cash; a exceção relevante é o small blind contra o big blind.</li>
+     <li><strong>Tamanhos de open:</strong> 2 a 2,5 BB online; 2,5 a 3 BB do SB; 3 a 5 BB ao vivo (+1 BB por limper); 2 a 2,3 BB em torneios com ante.</li>
+     <li><strong>Jogabilidade:</strong> pares fazem sets, suited fazem flushes, conectadas fazem sequências e ases suited fazem o nut flush e servem de blocker. Offsuit desconectadas fracas jogam mal depois do flop.</li>
+     <li><strong>Stack muda tudo:</strong> fundo (150 BB+) valoriza pares pequenos e suited connectors (implied odds); curto valoriza cartas altas e equity de all-in.</li>
+     <li><strong>Rake alto</strong> pune potes pequenos: aperte calls e opens marginais.</li>
+    </ul>
+<h3>Quanto abrir em cada posição</h3><div class="g2"><div><div class="bars"><div class="bar"><span>LJ (UTG no 6-max)</span><i style="width:38.2%"></i><span>19%</span></div><div class="bar"><span>HJ</span><i style="width:47.8%"></i><span>24%</span></div><div class="bar"><span>CO</span><i style="width:58.6%"></i><span>29%</span></div><div class="bar"><span>BTN</span><i style="width:92.4%"></i><span>46%</span></div><div class="bar"><span>SB</span><i style="width:86.2%"></i><span>43%</span></div></div><p class="nt">Em mesa cheia: UTG 14%, UTG+1 16%, UTG+2 17%. Veja mão a mão em <a href="#ranges">Ranges</a>.</p></div><div><p>As soluções publicadas ficam bem perto: cerca de 17,6% no LJ, 27% a 28% no CO e 43% no BTN. A diferença entre elas é de mãos de fronteira, que rendem quase zero dos dois jeitos. Decore o miolo e não brigue pelas bordas.</p><p class="nt">Referências: <a href="https://www.pokertube.com/?p=135398">PokerCoaching, via PokerTube</a>, <a href="https://www.pokertube.com/article/cutoff-poker">RangeConverter, via PokerTube</a> e <a href="https://quintace-external.github.io/articles/ad-hoc/books/book-1/">QuintAce</a>.</p></div></div>
+  <div class="g2">
+   <div>
+    <h3>Enfrentando um open: 3-bet, call ou fold</h3><p>As cartas de cada confronto estão em <a href="#ranges">Ranges</a>, na aba Contra open.</p>
+    <ul>
+     <li><strong>Fora de posição</strong> (SB e posições antes do agressor), prefira 3-bet ou fold: pagar OOP realiza mal a equity. O BB é a exceção, por já ter 1 BB no pote.</li>
+     <li><strong>Em posição</strong> (CO e BTN contra opens anteriores), dá para ter um range de call com pares, suited broadways e suited connectors.</li>
+     <li><strong>Tamanho:</strong> cerca de 3× o open em posição (7,5–9 BB contra 2,5) e 3,5 a 4,5× fora de posição (10–12 BB).</li>
+     <li><strong>Linear</strong> (as melhores X% das mãos) contra quem paga 3-bets demais ou quando o pote tende a ir multiway. <strong>Polarizado</strong> (premiums + blefes) quando você tem range de call para as mãos médias.</li>
+     <li><strong>Bons blefes de 3-bet:</strong> A5s–A2s (blocker de ás e nut flush), K9s–KTs, Q9s–J9s e suited connectors, que jogam bem quando pagos. Evite blefar com offsuit dominadas, como A9o e KJo, que rendem pouco quando pagas e muito pouco quando 4-betadas.</li>
+     <li><strong>Exemplo de 3-bet do BTN contra open do CO</strong> (11% neste guia): valor JJ+, ATs+, KTs+ e AQo+; misto TT, 99, AJo e KQo; blefes A5s–A3s e, metade das vezes, K9s, Q9s, J9s, 87s–54s.</li>
+    </ul>
+    <h4>Contra 3-bet e 4-bet</h4>
+    <ul>
+     <li>Uma 3-bet para 7,5 BB arrisca 7,5 para ganhar 4: se você foldar mais de 65% das vezes, ela lucra com qualquer mão. Em posição, continue com 40% a 50% do que abriu; fora de posição e com rake, as soluções descem para 30% a 35%.</li>
+     <li><strong>4-bet</strong> com valor (QQ+ e AK, mais largo contra agressivos) e blefes com blockers (A5s, A4s); tamanho de 2,2 a 2,5× a 3-bet em posição e 2,5 a 3× fora.</li>
+     <li><strong>Call de 3-bet</strong> em posição com pares médios, suited broadways e alguns suited connectors; fora de posição, bem mais apertado.</li>
+     <li>A 100 BB, 5-bet é praticamente all-in: KK+ sempre; QQ e AK dependem do agressor.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Defesa do big blind</h3>
+    <p>O BB já pagou 1 BB, fecha a ação e recebe odds. Equity mínima para pagar (sem rake), conforme o tamanho do open:</p>
+    <div class="bars">
+     <div class="bar"><span>Open 2 BB</span><i style="width:22.2%"></i><span>22,2%</span></div>
+     <div class="bar"><span>Open 2,2 BB</span><i style="width:24.5%"></i><span>24,5%</span></div>
+     <div class="bar"><span>Open 2,5 BB</span><i style="width:27.3%"></i><span>27,3%</span></div>
+     <div class="bar"><span>Open 3 BB</span><i style="width:30.8%"></i><span>30,8%</span></div>
+     <div class="bar"><span>Open 3,5 BB</span><i style="width:33.3%"></i><span>33,3%</span></div>
+     <div class="bar"><span>Open 4 BB</span><i style="width:35.3%"></i><span>35,3%</span></div>
+    </div>
+    <ul>
+     <li>Com rake moderado, <a href="https://www.vip-grinders.com/defend-the-big-blind-vs-button">tabelas publicadas</a> defendem 52% a 58% das mãos contra o BTN, com 3-bet de 11% a 13%, e 25% a 30% contra o LJ. Rake alto pede 5 a 10% menos.</li>
+     <li>Defenda quase todos os suited e as offsuit conectadas ou com cartas altas; descarte offsuit lixo como 83o e 94o.</li>
+     <li>Defender não é só pagar: realize equity com check-call, check-raise e probes nos turns certos.</li>
+    </ul>
+    <h4>A defesa do BB nas cartas deste guia</h4><table class="num"><thead><tr><th>Quem abriu</th><th>3-bet</th><th>Call</th><th>Fold</th></tr></thead><tbody><tr><td>LJ</td><td>4%</td><td>21%</td><td>75%</td></tr><tr><td>HJ</td><td>6%</td><td>24%</td><td>70%</td></tr><tr><td>CO</td><td>8%</td><td>31%</td><td>61%</td></tr><tr><td>BTN</td><td>11%</td><td>41%</td><td>49%</td></tr><tr><td>SB (3 BB)</td><td>12%</td><td>37%</td><td>51%</td></tr></tbody></table><h3>Small blind</h3>
+    <p>A pior posição: já investiu ½ BB e fica fora de posição em todas as ruas. O caminho simples é <strong>raise ou fold</strong> (≈ 3 BB, cerca de 40% das mãos contra o BB); estratégias com limp, comuns em solvers, são um passo avançado. Contra opens, 3-bet ou fold.</p>
+    <h3>Squeeze, isolamento e straddle</h3>
+    <ul>
+     <li><strong>Squeeze:</strong> 3-bet após open + call(s). O caller tem range limitado e o agressor fica espremido. Tamanho: o de uma 3-bet normal + 1 open por caller.</li>
+     <li><strong>Isolar limpers:</strong> raise para ~4 BB + 1 BB por limper (online, 3–3,5 BB + 1), com range mais linear contra recreativos.</li>
+     <li><strong>Overlimp</strong> com pares pequenos e suited connectors em posição, em mesas passivas e fundas.</li>
+     <li><strong>Straddle</strong> (ao vivo): aposta cega de 2 BB antes das cartas; o straddler fala por último no pré-flop e os stacks ficam mais rasos em BBs.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-posflop" data-d="Textura, tamanho de aposta, turn, river e potes de 3-bet" data-tr="flop" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Pós-flop: range contra range</h1><p>Não pergunte "o que ele tem?". Pergunte que mãos ele tem nesta linha, em que proporção, e como cada ação sua se sai contra esse conjunto. O board decide quem tem a vantagem; a vantagem decide a frequência e o tamanho das apostas.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>Vantagem de range e vantagem de nuts</h3>
+    <p><strong>Vantagem de range</strong>: qual range tem mais equity no board. <strong>Vantagem de nuts</strong>: quem tem mais das mãos mais fortes (sets, dois pares, sequências). Com vantagem de range, aposte com frequência e pequeno; com vantagem de nuts, polarize e aposte grande, até overbet.</p>
+    <p>BTN abre, BB paga. Em <span class="k s">K<i>♠</i></span><span class="k d">7<i>♦</i></span><span class="k c">2<i>♣</i></span> o botão tem muito mais AK, KQ e overpairs: c-bet frequente e pequena. Em <span class="k h">7<i>♥</i></span><span class="k h">6<i>♥</i></span><span class="k c">5<i>♣</i></span> o BB tem mais dois pares e sequências (76, 65, 98, 84, 43): o botão dá bem mais mesa.</p>
+   </div>
+   <div>
+    <h3>Defendendo contra c-bet</h3>
+    <ul>
+     <li><strong>Contra aposta pequena</strong> (⅓ do pote, MDF 75%): defenda bastante: pares baixos, overcards com backdoors, draws.</li>
+     <li><strong>Check-raise</strong> polarizado: valor forte (sets, dois pares) + draws que querem fold equity.</li>
+     <li><strong>Contra aposta grande:</strong> defenda menos e com mais força; contra populações que blefam pouco grande, folde mais.</li>
+     <li><strong>Float</strong> em posição com overcards e backdoors para atacar turns em que o agressor desiste.</li>
+    </ul>
+   </div>
+  </div>
+<h3>De quem é o flop</h3><p>O BTN abriu e o BB pagou. As barras mostram que parte do range de cada um está entre os <strong>5% de mãos mais fortes possíveis</strong> naquele flop.</p><p class="leg"><span><i class="a1"></i>BTN</span><span><i class="a2"></i>BB</span></p><div class="dono"><div><div><span class="k s">A<i>♠</i></span><span class="k d">K<i>♦</i></span><span class="k h">5<i>♥</i></span></div><div class="pr"><span><i style="width:92%"></i>10,3%</span><span><i style="width:38%"></i>4,3%</span></div><p>Alta e seca: aposte quase sempre, pequeno. Equity do BTN: 55,0%.</p></div><div><div><span class="k d">Q<i>♦</i></span><span class="k d">J<i>♦</i></span><span class="k c">6<i>♣</i></span></div><div class="pr"><span><i style="width:77%"></i>8,6%</span><span><i style="width:27%"></i>3,0%</span></div><p>O BTN tem os overpairs e os pares fortes de dama. Equity do BTN: 55,0%.</p></div><div><div><span class="k s">K<i>♠</i></span><span class="k d">7<i>♦</i></span><span class="k c">2<i>♣</i></span></div><div class="pr"><span><i style="width:55%"></i>6,2%</span><span><i style="width:31%"></i>3,5%</span></div><p>Clássico para a c-bet de um terço. Equity do BTN: 53,3%.</p></div><div><div><span class="k h">J<i>♥</i></span><span class="k h">T<i>♥</i></span><span class="k s">8<i>♠</i></span></div><div class="pr"><span><i style="width:73%"></i>8,2%</span><span><i style="width:65%"></i>7,3%</span></div><p>Todo mundo acertou: menos apostas, e maiores. Equity do BTN: 53,6%.</p></div><div><div><span class="k s">Q<i>♠</i></span><span class="k s">8<i>♠</i></span><span class="k s">4<i>♠</i></span></div><div class="pr"><span><i style="width:78%"></i>8,7%</span><span><i style="width:73%"></i>8,2%</span></div><p>Um só naipe: aposta pequena, frequência média. Equity do BTN: 52,5%.</p></div><div><div><span class="k c">T<i>♣</i></span><span class="k d">9<i>♦</i></span><span class="k h">8<i>♥</i></span></div><div class="pr"><span><i style="width:55%"></i>6,2%</span><span><i style="width:59%"></i>6,6%</span></div><p>O BB já tem tantas sequências quanto você. Equity do BTN: 51,5%.</p></div><div><div><span class="k h">7<i>♥</i></span><span class="k h">6<i>♥</i></span><span class="k c">5<i>♣</i></span></div><div class="pr"><span><i style="width:37%"></i>4,1%</span><span><i style="width:57%"></i>6,4%</span></div><p>O flop é do BB: dê mais mesa e respeite o check-raise. Equity do BTN: 49,8%.</p></div><div><div><span class="k c">8<i>♣</i></span><span class="k d">8<i>♦</i></span><span class="k h">3<i>♥</i></span></div><div class="pr"><span><i style="width:60%"></i>6,7%</span><span><i style="width:91%"></i>10,2%</span></div><p>O BB paga com muito mais oitos. Equity do BTN: 52,0%.</p></div></div><p class="nt">Calculado com os ranges deste guia. Nos 1.755 flops diferentes, a equity do BTN vai só de 49,6% a 56,6%, com média de 53,6%. O que muda de verdade é quem tem as mãos fortes: em 14,5% dos flops, quase todos baixos ou pareados, é o BB.</p>
+  <h3>Textura do flop e c-bet</h3>
+  <table class="stack">
+   <thead><tr><th>Textura</th><th>Exemplo</th><th>Favorece</th><th>C-bet típica do agressor em posição</th></tr></thead>
+   <tbody>
+    <tr><td>Alta e seca</td><td><span class="k s">K<i>♠</i></span><span class="k d">7<i>♦</i></span><span class="k c">2<i>♣</i></span></td><td>Agressor</td><td>Muito frequente, pequena (25–33%)</td></tr>
+    <tr><td>Ás alto seco</td><td><span class="k d">A<i>♦</i></span><span class="k c">8<i>♣</i></span><span class="k s">3<i>♠</i></span></td><td>Agressor</td><td>Muito frequente, pequena</td></tr>
+    <tr><td>Pareada</td><td><span class="k h">K<i>♥</i></span><span class="k c">K<i>♣</i></span><span class="k d">5<i>♦</i></span></td><td>Agressor</td><td>Frequente e pequena quando o par é alto; em par baixo, como 883, o caller tem mais trincas</td></tr>
+    <tr><td>Broadway two-tone</td><td><span class="k d">K<i>♦</i></span><span class="k d">Q<i>♦</i></span><span class="k c">9<i>♣</i></span></td><td>Agressor, mas o caller acerta muito</td><td>Frequência média, tamanhos médios</td></tr>
+    <tr><td>Média conectada</td><td><span class="k h">J<i>♥</i></span><span class="k h">T<i>♥</i></span><span class="k s">8<i>♠</i></span></td><td>Equilibrado</td><td>Menos apostas; quando aposta, 50–75%</td></tr>
+    <tr><td>Baixa conectada</td><td><span class="k h">7<i>♥</i></span><span class="k h">6<i>♥</i></span><span class="k c">5<i>♣</i></span></td><td>Caller (BB)</td><td>Checar muito; apostar grande e polarizado</td></tr>
+    <tr><td>Monotone</td><td><span class="k s">Q<i>♠</i></span><span class="k s">8<i>♠</i></span><span class="k s">4<i>♠</i></span></td><td>Neutro</td><td>Frequência média, pequena; quem tem a carta alta do naipe aposta mais</td></tr>
+    <tr><td>Pote de 3-bet</td><td>qualquer</td><td>3-bettor</td><td>SPR baixo: aposta frequente e pequena na maioria dos flops</td></tr>
+   </tbody>
+  </table>
+  <p class="nt">Tendências de soluções de solver em pote de raise simples BTN × BB a 100 BB. Fora de posição o agressor aposta menos e checa mais.</p>
+  <div class="g2">
+   <div>
+    <h3>Turn</h3>
+    <ul>
+     <li><strong>Segundo barril</strong> nas cartas que melhoram seu range mais que o dele: overcards para quem abriu (A ou K em board baixo) e cartas que completam draws que você representa.</li>
+     <li><strong>Desista</strong> dos blefes sem equity quando a carta completa os draws do caller.</li>
+     <li><strong>Overbet</strong> quando você tem vantagem de nuts e o range dele está "capado" (sem as mãos mais fortes, que teriam aumentado antes).</li>
+     <li><strong>Delayed c-bet</strong> (checou o flop em posição, aposta o turn) e <strong>probe</strong> (o caller aposta o turn depois que o agressor checou o flop) atacam ranges que mostraram fraqueza.</li>
+     <li><strong>Controle de pote:</strong> mão com valor de showdown mas vulnerável, em posição, muitas vezes checa para ver o river barato.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>River</h3>
+    <ul>
+     <li><strong>Value bet</strong> quando, sendo pago, você ganha mais da metade das vezes. Valor fino com top pair e segundo par contra quem paga demais é onde os vencedores mais lucram.</li>
+     <li><strong>Escolha de blefes:</strong> mãos sem valor de showdown que <em>bloqueiam</em> as mãos de call dele (segurar o <span class="k s">A<i>♠</i></span> num board de três espadas) e <em>não bloqueiam</em> as mãos que ele folda (draws que falharam).</li>
+     <li><strong>Bluff-catch</strong> com mãos que bloqueiam o valor dele e não bloqueiam os blefes.</li>
+     <li><strong>Tamanho:</strong> range polarizado (nuts ou nada) aposta grande ou overbet; range com muito valor médio aposta pequeno. Blocking bet (pequena, fora de posição) evita enfrentar uma aposta grande. Use com moderação.</li>
+     <li><strong>Raise no river</strong> em stakes baixos é quase sempre valor: foldar bluff-catchers contra ele é uma das explorações mais lucrativas.</li>
+    </ul>
+   </div>
+  </div>
+<div class="g2"><div><h3>Potes de 3-bet</h3><ul><li><strong>SPR perto de 4:</strong> com 3-bet do BB para 10,5 BB sobram 89,5 BB para um pote de 21,5. Top pair forte e overpair jogam pelo stack.</li><li><strong>Quem deu 3-bet</strong> tem QQ+ e AK; quem pagou quase nunca. Em flops altos e secos, aposte pequeno com quase tudo.</li><li><strong>Flops médios e conectados</strong> (T98, 987) são de quem pagou, com pares e suited connectors. Dê mais mesa.</li><li><strong>Pagando a 3-bet em posição,</strong> não folde par médio para uma aposta de um terço: você precisa de só 20% de equity.</li></ul></div><div><h3>Blind contra blind</h3><ul><li>Os ranges são os mais largos da mesa: par baixo e ás alto valem muito mais que em outras situações.</li><li><strong>No SB,</strong> você tem mais mãos fortes e joga fora de posição. Aposte menos vezes do que apostaria do botão e dê mais check-raise.</li><li><strong>No BB,</strong> posição em todas as ruas: pague mais largo no flop e ataque quando o SB der mesa duas vezes.</li><li>Contra SB que abre tudo, 3-bete mais. Contra SB que só abre mão boa, pague menos.</li></ul></div></div>
+<h3>Como o range encolhe a cada aposta</h3><p>Um regular abre do CO, você paga no BB, e ele aposta as três ruas em <span class="k s">K<i>♠</i></span><span class="k d">7<i>♦</i></span><span class="k c">2<i>♣</i></span><span class="k h">5<i>♥</i></span><span class="k c">9<i>♣</i></span>. Conte os combos que sobram:</p><div class="bars"><div class="bar"><span>Antes do flop</span><i style="width:100.0%"></i><span>388</span></div><div class="bar"><span>Flop, aposta um terço</span><i style="width:53.6%"></i><span>208</span></div><div class="bar"><span>Turn <span class="k h">5<i>♥</i></span>, aposta dois terços</span><i style="width:25.8%"></i><span>100</span></div><div class="bar"><span>River <span class="k c">9<i>♣</i></span>, aposta o pote</span><i style="width:9.5%"></i><span>37</span></div></div><p>A parte desses combos com top pair ou melhor sobe de 26% no flop, antes da aposta, para 38%, 68% e <strong>89%</strong>. No river ele aposta o pote, você precisa de 33% de equity, e só 11% do range dele é blefe: seu bluff-catcher é fold.</p><p class="nt">Conta feita com o perfil TAG da <a href="#mesa">mesa</a>. Depois de cada mão, o raio-X mostra isso para todos os adversários.</p>
+  <div class="g2">
+   <div>
+    <h3>Potes multiway</h3>
+    <p>Cada rival a mais reduz a fold equity e aumenta a força média necessária. Aposte mais por valor, blefe menos, faça menos c-bets e prefira semiblefes com draws fortes. Top pair com kicker fraco perde muito valor.</p>
+   </div>
+   <div>
+    <h3>Por que apostar pequeno ou grande</h3>
+    <p>Pequeno quando os ranges estão próximos e muitas mãos suas querem apostar (proteção, negar equity, valor fino). Grande quando você tem vantagem de nuts e range polarizado, e quando o SPR pede: quanto menos ruas para colocar o stack, maior a aposta (a conta está em <a href="#apostas">Apostas</a>).</p>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-gto" data-d="O que é equilíbrio, quando desviar e como estudar com solver" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>GTO e jogo explorador</h1><p>O equilíbrio é a base que ninguém explora. O lucro maior vem de saber quando sair dela.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>O que é GTO</h3>
+    <p>Game theory optimal é uma estratégia de equilíbrio de Nash: nenhum jogador ganha mudando sozinho a própria estratégia. Em heads-up, sem rake, o equilíbrio não perde no longo prazo para nenhuma outra estratégia; com três ou mais jogadores não existe essa garantia.</p>
+    <ul>
+     <li><strong>Indiferença:</strong> no equilíbrio, a proporção de blefes torna os bluff-catchers do rival indiferentes entre pagar e foldar.</li>
+     <li><strong>Estratégias mistas:</strong> a mesma mão às vezes aposta, às vezes checa, para o range não ficar legível.</li>
+     <li><strong>Solvers</strong> calculam aproximações do equilíbrio em árvores simplificadas (tamanhos de aposta pré-definidos). Ninguém joga GTO perfeito; a meta é entender o porquê de cada frequência.</li>
+     <li>A virada histórica: Libratus venceu profissionais de heads-up No-Limit em 2017, e Pluribus venceu profissionais em mesas de seis em 2019.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Exploração</h3>
+    <p>Explorar é desviar do equilíbrio para tirar o máximo de um erro específico do rival, sabendo que o desvio abre uma brecha. Parta de uma base sólida e desvie quando houver evidência (amostra de HUD ou observação repetida). Node locking (travar a estratégia do rival num ponto da árvore do solver) mostra a melhor resposta àquele desvio.</p>
+    <table class="stack">
+     <thead><tr><th>Tendência comum da população</th><th>Ajuste</th></tr></thead>
+     <tbody>
+      <tr><td>Paga demais no pré-flop e no flop</td><td>Value bet mais fino e maior; quase nenhum blefe</td></tr>
+      <tr><td>Blefa pouco em apostas grandes e raises no river</td><td>Folde mais bluff-catchers nesses spots</td></tr>
+      <tr><td>Folda demais contra 3-bet</td><td>3-bete mais blefes, sobretudo em posição</td></tr>
+      <tr><td>C-bet automática no flop e desiste no turn</td><td>Float em posição; aposte quando ele checar o turn</td></tr>
+      <tr><td>Limp frequente (ao vivo)</td><td>Isole com raise maior, em posição</td></tr>
+      <tr><td>Sizing revela a força (ao vivo)</td><td>Contra jogadores simples, aposta grande = valor</td></tr>
+     </tbody>
+    </table>
+    <p class="nt">Tendências gerais de stakes baixos e médios; confirme no rival antes de agir.</p>
+   </div>
+  </div>
+<h3>Quanto vale explorar</h3><p>Na <a href="#mesa">mesa</a> deste guia dá para medir. O mesmo assento, contra os mesmos cinco adversários:</p><div class="bars"><div class="bar"><span>Jogando pelas cartas, sem ajustar</span><i style="width:37.4%"></i><span>35</span></div><div class="bar"><span>Ajustando a cada perfil</span><i style="width:100%"></i><span>94</span></div></div><p class="nt">Ganho em bb/100. Simulações de 60 mil e 45 mil mãos, com margem de ±12 e ±17. A segunda linha segue a sugestão da análise em toda decisão. Contra adversários reais, que também se ajustam, a diferença é menor.</p>
+  <h3>Como estudar com solver</h3>
+  <ol>
+   <li>Comece pelos ranges pré-flop; depois os flops mais comuns (BTN × BB em pote de raise simples); depois turns e rivers.</li>
+   <li>Use relatórios agregados por textura antes de mergulhar em spots isolados.</li>
+   <li>Pergunte sempre por quê: quem tem vantagem de range e de nuts, que mãos apostam, quais checam.</li>
+   <li>Simplifique para o que você executa na mesa: um ou dois tamanhos por spot e heurísticas claras.</li>
+   <li>Revise no solver as mãos de alto valor que você jogou e anote a lição em uma frase.</li>
+   <li>Solver e tabelas são para estudo fora da mesa: usar durante o jogo (RTA) é trapaça e dá banimento.</li>
+  </ol>
+ </div>
+ </article>
+
+ <article class="cap" id="c-adversarios" data-d="Perfis, números de HUD e tells" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Leitura de adversários</h1><p>Ler é classificar o rival com dados e ajustar com disciplina. Números de HUD com amostra pequena enganam; tells são desempate, nunca a base da decisão.</p></div></header>
+ <div class="w cc">
+<h3>Perfis e como explorar</h3>
+  <table class="stack">
+   <thead><tr><th>Perfil</th><th>VPIP / PFR (6-max)</th><th>Sinais</th><th>Como explorar</th></tr></thead>
+   <tbody>
+    <tr><td>Nit</td><td>10–15 / 8–12</td><td>Só entra com premium, folda muito</td><td>Roube os blinds dele; respeite a agressão; não pague apostas grandes</td></tr>
+    <tr><td>TAG (reg sólido)</td><td>20–25 / 17–22</td><td>Agressivo, posicional, consistente</td><td>Jogue fundamentado; explore leaks específicos (fold a 3-bet, c-bet)</td></tr>
+    <tr><td>LAG</td><td>27–35 / 22–30</td><td>Muitas 3-bets e barris</td><td>Pague mais leve com bluff-catchers fortes; 4-bete valor mais largo</td></tr>
+    <tr><td>Maníaco</td><td>45+ / 35+</td><td>Aposta e aumenta quase tudo</td><td>Deixe-o blefar; pague com mãos médias fortes; não blefe</td></tr>
+    <tr><td>Calling station</td><td>40+ / abaixo de 10</td><td>Paga tudo, raramente aumenta</td><td>Value bet fino e grande nas três ruas; zero blefes</td></tr>
+    <tr><td>Fit or fold</td><td>30+ / abaixo de 15</td><td>Entra com muito, desiste sem acerto</td><td>C-bet frequente; acredite quando ele aumentar</td></tr>
+   </tbody>
+  </table>
+<h3>Treine contra cada um</h3><p>Os cinco bots da <a href="#mesa">mesa</a> seguem estes perfis, e a inicial do nome entrega: Taís é TAG, Lara é LAG, Nilo é nit, Caio é calling station e Max é maníaco. Nos ajustes você pode esconder o perfil e tentar adivinhar só pelo VPIP e pelo PFR.</p>
+  <h3>Estatísticas de HUD</h3>
+  <table class="stack">
+   <thead><tr><th>Estatística</th><th>O que mede</th><th>Reg de cash 6-max</th><th>Amostra mínima</th></tr></thead>
+   <tbody>
+    <tr><td>VPIP</td><td>% das mãos em que põe dinheiro voluntariamente no pote</td><td>20–28%</td><td>~100 mãos</td></tr>
+    <tr><td>PFR</td><td>% das mãos em que aumenta no pré-flop</td><td>16–23%</td><td>~100 mãos</td></tr>
+    <tr><td>3-bet</td><td>Frequência de 3-bet quando tem a chance</td><td>6–10%</td><td>500+ mãos</td></tr>
+    <tr><td>Fold to 3-bet</td><td>Folda depois de abrir e levar 3-bet</td><td>50–65%</td><td>~300 ocorrências</td></tr>
+    <tr><td>ATS (steal)</td><td>Tentativa de roubo do CO, BTN e SB</td><td>35–50%</td><td>~300 mãos</td></tr>
+    <tr><td>C-bet flop</td><td>Aposta o flop após dar raise pré-flop</td><td>45–65%</td><td>~200 ocorrências</td></tr>
+    <tr><td>Fold to c-bet</td><td>Folda contra c-bet no flop</td><td>35–50%</td><td>~200 ocorrências</td></tr>
+    <tr><td>WTSD</td><td>Vai ao showdown depois de ver o flop</td><td>25–30%</td><td>~1.000 mãos</td></tr>
+    <tr><td>W$SD</td><td>Ganha quando vai ao showdown</td><td>50–55%</td><td>~1.000 mãos</td></tr>
+    <tr><td>AF / AFq</td><td>Agressão pós-flop (apostas e raises contra calls)</td><td>AF 2–4 / AFq 40–55%</td><td>~1.000 mãos</td></tr>
+   </tbody>
+  </table>
+  <p class="nt">Faixas aproximadas; variam por limite, site e formato. Diferença grande entre VPIP e PFR indica jogador passivo; WTSD alto com W$SD baixo indica quem paga demais.</p>
+  <div class="g2">
+   <div>
+    <h3>Tells ao vivo</h3>
+    <ul>
+     <li>Primeiro estabeleça o padrão do jogador; tell é desvio do padrão.</li>
+     <li>Mão forte costuma <em>fingir</em> desinteresse; blefe costuma parecer rígido, contido, encarando ou evitando a mesa de forma pouco natural.</li>
+     <li>Mãos tremendo depois de apostar indicam, na maioria das vezes, força (adrenalina), não medo.</li>
+     <li>Olhar para as próprias fichas logo após o flop sugere interesse no pote.</li>
+     <li>Call instantâneo costuma ser mão média ou draw (já estava decidido); jogador relaxado e falante depois de apostar tende a estar forte.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Tells online e de sizing</h3>
+    <ul>
+     <li>Timing: ação instantânea pré-selecionada (check, fold, call) tende a ser mão pouco pensada; demora longa seguida de aposta grande costuma ser polarizada.</li>
+     <li>Tamanhos repetitivos por força da mão são o tell mais confiável contra jogadores menos estudados.</li>
+     <li>Regs mudam o timing de propósito: trate tells online como evidência fraca.</li>
+     <li>Faça anotações com data e contexto; reveja-as quando a mesa se repetir.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-torneios" data-d="Fases, ICM, bolha, push/fold, PKO e satélites" data-tr="icm" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Torneios: fichas não são dinheiro</h1><p>Em torneio você não pode recomprar o stack e o prêmio depende da colocação. Isso muda o valor das fichas (ICM), encurta os stacks com o tempo e transforma a estratégia a cada nível.</p></div></header>
+ <div class="w cc">
+<ol class="flx">
+   <li data-n="1"><b>Início</b>100 BB ou mais. Jogo de cash fundo; evite stack-offs marginais.</li>
+   <li data-n="2"><b>Meio</b>Antes entram, stacks de 25–60 BB. Roubar e re-roubar blinds vira prioridade.</li>
+   <li data-n="3"><b>Bolha</b>Pressão máxima de ICM: grandes atacam, médios apertam.</li>
+   <li data-n="4"><b>Premiação</b>Saltos de prêmio; os stacks curtos ditam o ritmo.</li>
+   <li data-n="5"><b>Mesa final</b>ICM no máximo: veja sempre quem cobre quem.</li>
+   <li data-n="6"><b>Heads-up</b>Volta a ser fichas puras: agressão e ranges largos.</li>
+  </ol>
+  <div class="g2">
+   <div>
+    <h3>Estratégia por profundidade</h3>
+    <table class="stack">
+     <thead><tr><th>Stack efetivo</th><th>O que muda</th></tr></thead>
+     <tbody>
+      <tr><td>60+ BB</td><td>Jogo pós-flop completo; open de 2–2,3 BB</td></tr>
+      <tr><td>30–60 BB</td><td>Mais 3-bet ou fold, menos call fora de posição</td></tr>
+      <tr><td>20–30 BB</td><td>3-bet shove (reshove) contra opens tardios; open-fold contra shoves</td></tr>
+      <tr><td>12–20 BB</td><td>Reshove é a arma principal; open-shove de posições finais com algumas mãos</td></tr>
+      <tr><td>Abaixo de 12 BB</td><td>Push ou fold quase puro; abaixo de ~6 BB, push muito largo</td></tr>
+     </tbody>
+    </table>
+    <p><strong>M de Harrington</strong> = stack ÷ (SB + BB + antes de uma rodada). Zonas: verde (M ≥ 20), amarela (10–20), laranja (6–10), vermelha (1–6) e morta (abaixo de 1). Hoje se pensa mais em BB efetivos, mas o M lembra quanto tempo você aguenta parado.</p>
+   </div>
+   <div>
+    <h3>ICM: o valor real das fichas</h3>
+    <p>O Independent Chip Model (Malmuth–Harville) converte stacks em dinheiro: a chance de terminar em 1º é proporcional às fichas, e assim por diante para os demais lugares. Consequência: <strong>as fichas que você perde valem mais do que as que você ganha</strong>.</p>
+    <p><strong>Bolha, 4 jogadores, 3 pagos (50/30/20), stacks iguais:</strong> cada um vale 25% do prêmio. Dobrar leva a 38,3%; perder leva a zero. Bubble factor de 1,875: para pagar um all-in do mesmo tamanho você precisa de <strong>65%</strong> de equity, não 50%.</p>
+    <p><strong>Mão real:</strong> você no BB com 20 BB e AJo; o chip leader (40 BB) dá shove do botão com 40% das mãos; os outros dois têm 20 BB. Sua equity é 60,1%: call óbvio em fichas (precisa de 46,9%), mas o ICM exige <strong>65,4%</strong>. Fold. Até AKo (65,6%) fica no limite.</p>
+   </div>
+  </div>
+<h3>Quem cobre quem: o preço de cada call</h3><p>Bolha com quatro jogadores, três prêmios (50/30/20) e stacks de 50, 25, 15 e 10 BB. Cada linha é quem paga; cada coluna, quem foi all-in. A equity exigida:</p><div class="scroll"><table class="num"><thead><tr><th>Quem paga</th><th>contra 50</th><th>contra 25</th><th>contra 15</th><th>contra 10</th></tr></thead><tbody><tr><td>50 BB</td><td>–</td><td style="background:color-mix(in oklab,var(--up) 12%,var(--bg))">56,4%</td><td style="background:color-mix(in oklab,var(--up) 6%,var(--bg))">53,4%</td><td style="background:color-mix(in oklab,var(--up) 4%,var(--bg))">52,2%</td></tr><tr><td>25 BB</td><td style="background:color-mix(in oklab,var(--up) 45%,var(--bg))">74,4%</td><td>–</td><td style="background:color-mix(in oklab,var(--up) 14%,var(--bg))">57,8%</td><td style="background:color-mix(in oklab,var(--up) 8%,var(--bg))">54,3%</td></tr><tr><td>15 BB</td><td style="background:color-mix(in oklab,var(--up) 37%,var(--bg))">70,1%</td><td style="background:color-mix(in oklab,var(--up) 30%,var(--bg))">66,3%</td><td>–</td><td style="background:color-mix(in oklab,var(--up) 9%,var(--bg))">54,8%</td></tr><tr><td>10 BB</td><td style="background:color-mix(in oklab,var(--up) 26%,var(--bg))">64,2%</td><td style="background:color-mix(in oklab,var(--up) 20%,var(--bg))">60,9%</td><td style="background:color-mix(in oklab,var(--up) 12%,var(--bg))">56,3%</td><td>–</td></tr></tbody></table></div><p>O segundo em fichas precisa de <strong>74,4%</strong> contra o líder. O líder, contra ele, só de 56,4%. É por isso que o líder pode empurrar quase tudo e o segundo quase não pode pagar. Monte a sua mesa em <a href="#icm">ICM</a>.</p>
+  <h3>Push/fold: equilíbrio de Nash entre SB e BB</h3>
+  <p>Com stacks curtos, a melhor estratégia vira empurrar tudo ou foldar. A <a href="#pushfold">grade de push/fold</a> mostra o equilíbrio de Nash heads-up em fichas, sem ICM: cada mão entra no range enquanto o stack efetivo for menor ou igual ao limite dela.</p>
+    <ul>
+     <li>Sem ante, a 10 BB o SB empurra 57,5% das mãos e o BB paga com 37,3%. Com BB ante, 71,0% e 53,2%.</li>
+     <li>A 5 BB sem ante: push com 70,7% e call com 62,3%. A 20 BB: 40,3% e 21,7%.</li>
+     <li>Com antes, o pote maior abre muito os ranges. É por isso que torneios modernos são tão agressivos.</li>
+     <li>O ICM aperta sobretudo quem <em>paga</em> (o BB), bem mais do que quem empurra.</li>
+     <li>Com mais jogadores atrás, aperte os pushes; para spots multiway use ferramentas de ICM (HRC, ICMIZER, GTO Wizard).</li>
+    </ul>
+    <p class="nt">Equilíbrio calculado por fictitious play sobre uma matriz de equity 169 × 169 (exploitabilidade abaixo de 0,001 BB). Com BB ante, o stack efetivo é o que pode entrar em jogo além do ante. Algumas mãos marginais voltam ao range em faixas estreitas acima do limite mostrado: efeito normal do equilíbrio, irrelevante na prática.</p>
+  <div class="g2">
+   <div>
+    <h3>Bolha, mesa final e acordos</h3>
+    <ul>
+     <li><strong>Quem cobre quem</strong> manda: o chip leader pode abrir e empurrar muito contra médios, que arriscam a vida no torneio.</li>
+     <li><strong>Stacks médios</strong> sofrem mais pressão; os curtos às vezes podem subir de prêmio só esperando os outros caírem, sem deixar os blinds os consumirem.</li>
+     <li><strong>Acordos:</strong> o ICM chop favorece os stacks curtos; o chip chop favorece o líder. Com 6.000/3.000/1.000 fichas e prêmios de 50/30/20, o ICM dá 41,2/33,8/24,9; o chip chop (todos garantem o 3º e o resto vai por fichas) dá 44/32/24.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>PKO, satélites, SNGs e spins</h3>
+    <ul>
+     <li><strong>PKO:</strong> normalmente metade do buy-in vira bounty. Ao eliminar alguém você recebe metade do bounty dele na hora e a outra metade vai para a sua cabeça. Converta o bounty em fichas: no início de um PKO de $100 com 10.000 fichas, $1 ≈ 200 fichas, então os $25 imediatos de um bounty inicial valem ~5.000 fichas. Pagar 5.000 num pote final de 12.000 exige 41,7%; somando o bounty, 5.000 ÷ 17.000 = 29,4%, desde que você cubra o rival.</li>
+     <li><strong>Satélites:</strong> todas as vagas valem o mesmo. Quem já garantiu a vaga folda quase tudo perto da bolha, às vezes até AA.</li>
+     <li><strong>SNG de 9 (50/30/20):</strong> ICM desde cedo e push/fold no fim.</li>
+     <li><strong>Spin &amp; Go:</strong> três jogadores, stacks curtos e prêmio sorteado; nos multiplicadores comuns só o campeão recebe, então a conta é quase pura em fichas.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-cash" data-d="Seleção de mesa, rake, heads-up e PLO" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Cash game, heads-up e outras modalidades</h1><p></p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>Cash game</h3>
+    <ul>
+     <li><strong>Seleção de mesa</strong> é a decisão mais lucrativa da sessão: procure jogadores mais fracos e sente à esquerda de quem joga muitas mãos, para agir depois dele.</li>
+     <li><strong>Stacks:</strong> 100 BB é o padrão online; ao vivo as mesas costumam ser mais fundas, o que valoriza implied odds (pares, suited connectors).</li>
+     <li><strong>Rake</strong> pesa mais nos limites baixos: aperte opens e calls marginais e aproveite rakeback e promoções.</li>
+     <li><strong>Run it twice</strong> não muda o EV, só reduz a variância.</li>
+     <li><strong>Saia da mesa</strong> quando o jogo piorar ou você sair do seu melhor nível, não por "recuperar" ou "proteger o lucro".</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Heads-up e short-handed</h3>
+    <p>Com menos jogadores, os ranges se abrem e a agressão manda. No heads-up de cash o botão (que é o SB) abre a grande maioria das mãos (algo como 70% a 85% em soluções a 100 BB), e o BB defende muito. Pares baixos e qualquer ás ganham valor; leitura e ajuste rápido ao rival decidem.</p>
+    <h3>PLO e outras modalidades</h3>
+    <ul>
+     <li><strong>Pot-Limit Omaha:</strong> quatro cartas, e o jogo usa exatamente duas da mão e três da mesa. A aposta máxima é o tamanho do pote: raise máximo = 3 × a aposta + o pote anterior (pote 100, aposta 50: raise até 250). Equities pré-flop são muito mais próximas que no Hold'em; jogue para as nuts e draws de nuts.</li>
+     <li><strong>Short deck</strong> (sem 2 a 5), <strong>Stud</strong>, <strong>Razz</strong> e mixed games (H.O.R.S.E.) têm rankings e dinâmicas próprias. Estude cada um antes de jogar.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-mente" data-d="Tilt, rotina de sessão e A-game" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Jogo mental: o que separa campeões</h1><p>A variância vai testar você todos os meses. Quem joga o mesmo poker ganhando e perdendo transforma conhecimento em resultado; quem entra em tilt devolve em uma noite o edge de semanas.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>Tipos de tilt e a correção</h3>
+    <table class="stack">
+     <thead><tr><th>Tilt</th><th>Gatilho</th><th>Correção</th></tr></thead>
+     <tbody>
+      <tr><td>Sequência ruim</td><td>Várias bad beats seguidas</td><td>Relembre a matemática da variância; pare se o nível cair</td></tr>
+      <tr><td>Injustiça</td><td>"Ele não podia ter pago isso"</td><td>O erro dele é o seu lucro de longo prazo, mesmo quando ele acerta</td></tr>
+      <tr><td>Ódio de perder</td><td>Cada sessão negativa dói</td><td>Metas de processo (volume, qualidade), não de lucro diário</td></tr>
+      <tr><td>Erro</td><td>Perfeccionismo após um erro próprio</td><td>Anote e estude depois, sem autopunição</td></tr>
+      <tr><td>Merecimento</td><td>"Sou melhor, mereço ganhar"</td><td>Habilidade não garante resultado no curto prazo</td></tr>
+      <tr><td>Vingança</td><td>Rival específico que "te provoca"</td><td>Mude de mesa; ajuste com dados, não com raiva</td></tr>
+      <tr><td>Desespero</td><td>Perda grande, vontade de recuperar hoje</td><td>Pare; nunca suba de limite para recuperar</td></tr>
+     </tbody>
+    </table>
+    <p class="nt">Categorias do modelo de Jared Tendler (The Mental Game of Poker).</p>
+   </div>
+   <div>
+    <h3>A-game, B-game, C-game</h3>
+    <p>Escreva como você pensa e se sente em cada nível. Reconhecer cedo os sinais do C-game (cliques automáticos, calls por curiosidade, raiva) é o que permite parar a tempo. Melhorar o C-game eleva sua média mais do que polir o A-game.</p>
+    <h3>Rotina de sessão</h3>
+    <ul>
+     <li><strong>Aquecimento</strong> (5–10 min): um conceito para aplicar, meta de qualidade, checagem de sono e humor.</li>
+     <li><strong>Durante:</strong> pausa a cada 60–90 min, sem álcool, sem redes sociais, número de mesas que mantém a qualidade.</li>
+     <li><strong>Resfriamento:</strong> marque as mãos difíceis, anote emoções e uma lição.</li>
+     <li><strong>Base física:</strong> sono, exercício e alimentação afetam diretamente a qualidade das decisões.</li>
+    </ul>
+    <h3>Histórico mental em cinco passos</h3>
+    <ol><li>Descreva o problema.</li><li>Por que ele faz sentido para você?</li><li>Onde essa lógica falha?</li><li>Qual é a correção?</li><li>Por que a correção está certa?</li></ol>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-banca" data-d="Buy-ins por modalidade, risco de ruína e variância" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Gestão de banca e variância</h1><p>Um vencedor de +3 bb/100 tem 37% de chance de estar no prejuízo depois de 10 mil mãos e 15% depois de 100 mil. Banca é o que permite sobreviver a isso sem mudar de jogo.</p></div></header>
+ <div class="w cc">
+<h3>Banca recomendada</h3>
+    <table class="stack">
+     <thead><tr><th>Modalidade</th><th>Buy-ins</th><th>Observação</th></tr></thead>
+     <tbody>
+      <tr><td>Cash NLHE online</td><td>30–50 (profissional: 50–100)</td><td>1 buy-in = 100 BB</td></tr>
+      <tr><td>Cash ao vivo</td><td>20–40</td><td>Menos mãos por hora</td></tr>
+      <tr><td>MTT</td><td>100–300+</td><td>Pelo buy-in médio; fields grandes pedem mais</td></tr>
+      <tr><td>SNG de 9</td><td>50–100</td><td>Mais nos turbos</td></tr>
+      <tr><td>Spin &amp; Go</td><td>100+</td><td>Variância do multiplicador</td></tr>
+      <tr><td>PLO cash</td><td>50–100</td><td>Variância maior que no Hold'em</td></tr>
+     </tbody>
+    </table>
+    <ul>
+     <li>Desça de limite quando a banca cair abaixo do mínimo, antes de doer.</li>
+     <li>Tente subir (shot) com no máximo 3 a 5 buy-ins do limite acima e volte se perdê-los.</li>
+     <li>Banca separada do dinheiro da vida. Nunca jogue com dinheiro de que você precisa.</li>
+    </ul>
+  <h3>Quantas mãos até saber se você ganha</h3>
+  <div class="g2">
+   <p><strong>Amostra:</strong> com desvio de 90 bb/100, o intervalo de 95% do seu winrate é ±17,6 bb/100 após 10 mil mãos, ±7,9 após 50 mil, ±5,6 após 100 mil e ±2,5 após 500 mil. Conclusões sobre winrate exigem centenas de milhares de mãos; em torneios, milhares de torneios.</p>
+   <p><strong>Jogo responsável:</strong> defina limites de tempo e dinheiro antes de sentar. Se o jogo deixar de ser controlado, procure ajuda. No Brasil existem grupos como os Jogadores Anônimos.</p>
+  </div><p class="nt">Ponha seu winrate e sua banca na <a href="#banca-calc">calculadora</a> para ver o risco de ruína e 24 carreiras simuladas.</p>
+ </div>
+ </article>
+
+ <article class="cap" id="c-estudo" data-d="Quatro níveis, semana modelo e como revisar mãos" data-tr="misto" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Plano de estudo</h1><p>Volume sem revisão repete erros; estudo sem volume não vira reflexo. Avance de nível só quando os itens do anterior estiverem automáticos.</p></div></header>
+ <div class="w cc">
+<div class="mr2" id="levels">
+   <div class="nivel ex"><h4 style="margin:0;font-size:19px">Fundamentos</h4><small>Semanas 1–4</small>
+    <label class="ck"><input type="checkbox" id="k1"><span>Ranking, regras e posições sem hesitar<small data-h="ganha"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k2"><span>Ranges de abertura da sua mesa decorados<small data-h="abrir"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k3"><span>Pot odds e outs em menos de 5 segundos<small data-h="odds"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k4"><span>Jogar micro limites com banca adequada</span></label>
+    <label class="ck"><input type="checkbox" id="k5"><span>Revisar 10 mãos por sessão</span></label>
+   <div class="barra" style="margin-top:8px"><i style="width:0"></i></div></div>
+   <div class="nivel ex"><h4 style="margin:0;font-size:19px">Intermediário</h4><small>Meses 2–3</small>
+    <label class="ck"><input type="checkbox" id="k6"><span>3-bet, 4-bet e defesa do BB por posição<small data-h="defender"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k7"><span>C-bet por textura e vantagem de range<small data-h="flop"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k8"><span>MDF, alpha e combinatória no river<small data-h="combos"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k9"><span>Tracker com HUD e revisão semanal do banco</span></label>
+    <label class="ck"><input type="checkbox" id="k10"><span>Rotina mental com aquecimento e resfriamento</span></label>
+   <div class="barra" style="margin-top:8px"><i style="width:0"></i></div></div>
+   <div class="nivel ex"><h4 style="margin:0;font-size:19px">Avançado</h4><small>Meses 4–9</small>
+    <label class="ck"><input type="checkbox" id="k11"><span>Estudo de flops e turns em solver</span></label>
+    <label class="ck"><input type="checkbox" id="k12"><span>Escolha de blefes por blockers</span></label>
+    <label class="ck"><input type="checkbox" id="k13"><span>ICM, push/fold e reshove<small data-h="push"></small></span></label>
+    <label class="ck"><input type="checkbox" id="k14"><span>Ajustes exploratórios com dados de população</span></label>
+    <label class="ck"><input type="checkbox" id="k15"><span>Plano de C-game escrito</span></label>
+   <div class="barra" style="margin-top:8px"><i style="width:0"></i></div></div>
+   <div class="nivel ex"><h4 style="margin:0;font-size:19px">Elite</h4><small>Contínuo</small>
+    <label class="ck"><input type="checkbox" id="k16"><span>Node locking e simulações próprias</span></label>
+    <label class="ck"><input type="checkbox" id="k17"><span>Grupo de estudo ou coach</span></label>
+    <label class="ck"><input type="checkbox" id="k18"><span>Especialização num formato</span></label>
+    <label class="ck"><input type="checkbox" id="k19"><span>Volume alto com revisão de alto EV</span></label>
+    <label class="ck"><input type="checkbox" id="k20"><span>Seleção de jogo e calendário planejados</span></label>
+   <div class="barra" style="margin-top:8px"><i style="width:0"></i></div></div>
+  </div>
+  <div class="g2">
+   <div>
+    <h3>Semana modelo</h3>
+    <table class="stack">
+     <thead><tr><th>Dia</th><th>Foco</th></tr></thead>
+     <tbody>
+      <tr><td>Segunda</td><td>Sessão + 30 min de revisão das mãos marcadas</td></tr>
+      <tr><td>Terça</td><td>Estudo de um tema (2 h): um spot, uma textura, um conceito</td></tr>
+      <tr><td>Quarta</td><td>Sessão + treino de ranges aqui (15 min)</td></tr>
+      <tr><td>Quinta</td><td>Banco de dados: procurar e anotar um leak</td></tr>
+      <tr><td>Sexta</td><td>Sessão aplicando o tema da semana</td></tr>
+      <tr><td>Sábado</td><td>Solver ou grupo de estudo</td></tr>
+      <tr><td>Domingo</td><td>Descanso e diário mental</td></tr>
+     </tbody>
+    </table>
+    <p class="nt">No começo, estude tanto quanto joga; depois, 20–30% do tempo em estudo costuma bastar.</p>
+   </div>
+   <div>
+    <h3>Como revisar uma mão</h3>
+    <ol>
+     <li><strong>Contexto:</strong> formato, stacks, posições e perfil do rival.</li>
+     <li><strong>Ranges:</strong> o que cada um tem em cada rua, dada a linha.</li>
+     <li><strong>Decisão:</strong> sua ação, alternativas e EV aproximado (pot odds, fold equity).</li>
+     <li><strong>Checagem:</strong> calculadora de equity ou solver.</li>
+     <li><strong>Lição:</strong> uma frase e uma regra para a próxima vez.</li>
+    </ol>
+    <h3>Achando leaks no banco de dados</h3>
+    <ul>
+     <li>Winrate por posição: BTN e CO devem liderar; blinds negativos, mas controlados.</li>
+     <li>Linha vermelha (ganhos sem showdown) caindo forte indica passividade ou excesso de folds; linha azul é o resultado com showdown.</li>
+     <li>Compare suas estatísticas com as faixas de referência: WTSD alto = paga demais; fold to 3-bet alto = explorável.</li>
+     <li>Filtre os maiores potes perdidos e revise-os primeiro.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-exemplos" data-d="Seis decisões com a conta inteira" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Mãos comentadas</h1><p>Seis decisões comuns, com a conta que resolve cada uma.</p></div></header>
+ <div class="w cc">
+<div class="mr2">
+   <div class="ex">
+    <h4>Draw contra all-in no turn</h4>
+    <p>Pote de 50 BB. Board <span class="k s">A<i>♠</i></span><span class="k s">J<i>♠</i></span><span class="k d">3<i>♦</i></span><span class="k c">T<i>♣</i></span>; você tem <span class="k s">8<i>♠</i></span><span class="k s">7<i>♠</i></span> e o rival vai all-in de 50 BB.</p>
+    <p>Outs: 9 espadas + 3 noves (o <span class="k s">9<i>♠</i></span> já foi contado) = 12. Com 46 cartas desconhecidas, 12/46 = 26,1%. Você precisa de 50 ÷ 150 = 33,3%.</p>
+    <p class="vv">Fold. Contra all-in não há implied odds. Se a aposta fosse de meio pote (precisa de 25%), seria call.</p>
+   </div>
+   <div class="ex">
+    <h4>Combo draw no flop</h4>
+    <p>Você tem <span class="k h">J<i>♥</i></span><span class="k h">T<i>♥</i></span> em <span class="k h">9<i>♥</i></span><span class="k h">8<i>♥</i></span><span class="k c">2<i>♣</i></span>: flush draw + sequência aberta, 15 outs.</p>
+    <p>All-in contra <span class="k s">A<i>♠</i></span><span class="k d">A<i>♦</i></span> você tem 56,3% (52,6% se ele tiver o <span class="k h">A<i>♥</i></span>); contra um set de 9, ainda 42,1%.</p>
+    <p class="vv">Coloque as fichas, de preferência apostando ou aumentando: você é favorito mesmo pago e ainda soma fold equity.</p>
+   </div>
+   <div class="ex">
+    <h4>Bluff-catch com combos e blockers</h4>
+    <p>Board <span class="k s">Q<i>♠</i></span><span class="k s">J<i>♠</i></span><span class="k d">6<i>♦</i></span><span class="k c">3<i>♣</i></span><span class="k h">2<i>♥</i></span>; o rival apostou três ruas, a última do tamanho do pote. Range hipotético dele: valor = QQ (1), JJ (3), 66 (3), QJ (6) = 13 combos; blefes = <span class="k s">A<i>♠</i></span><span class="k s">5<i>♠</i></span>, <span class="k s">A<i>♠</i></span><span class="k s">4<i>♠</i></span>, <span class="k s">A<i>♠</i></span><span class="k s">T<i>♠</i></span>, <span class="k s">K<i>♠</i></span><span class="k s">T<i>♠</i></span>, <span class="k s">K<i>♠</i></span><span class="k s">9<i>♠</i></span>, <span class="k s">T<i>♠</i></span><span class="k s">9<i>♠</i></span>, <span class="k s">9<i>♠</i></span><span class="k s">8<i>♠</i></span> e KT offsuit sem espada (6) = 13.</p>
+    <p>Com <span class="k h">A<i>♥</i></span><span class="k h">Q<i>♥</i></span>: 13 blefes em 26 = 50%. Com <span class="k s">A<i>♠</i></span><span class="k h">Q<i>♥</i></span>: seu <span class="k s">A<i>♠</i></span> remove três blefes, sobram 10 em 23 = 43%.</p>
+    <p class="vv">Call nos dois casos (precisa de 33%), mas o blocker errado custa quase 7 pontos. Contra quem blefa pouco, ele decide a mão.</p>
+   </div>
+   <div class="ex">
+    <h4>Set mining com implied odds</h4>
+    <p>Ao vivo, stacks de 100 BB. Open de 3 BB, você paga com <span class="k c">5<i>♣</i></span><span class="k d">5<i>♦</i></span> no botão. Você floppa set em 11,8% das vezes (7,5 para 1 contra).</p>
+    <p>Valor extra necessário quando acertar: 7,5 × 3 − 4,5 = 18 BB, fora as vezes em que o set perde. Com 100 BB atrás contra quem paga com overpair, é viável.</p>
+    <p class="vv">Call. Com 25 BB efetivos, o mesmo call vira fold ou 3-bet shove.</p>
+   </div>
+   <div class="ex">
+    <h4>Push/fold no small blind</h4>
+    <p>Torneio com BB ante, 9 BB efetivos, folda até você no SB com <span class="k c">K<i>♣</i></span><span class="k d">7<i>♦</i></span>.</p>
+    <p>Na grade de Nash, K7o entra no push até 20+ BB com ante (16 BB sem ante). Do outro lado, a 10 BB sem ante o BB paga com Q9o (limite 11,7 BB).</p>
+    <p class="vv">Push. Limp ou fold aqui jogam fora a equity da pressão.</p>
+   </div>
+   <div class="ex">
+    <h4>Escolhendo o blefe de 3-bet</h4>
+    <p>CO abre, você está no BTN com <span class="k d">A<i>♦</i></span><span class="k d">5<i>♦</i></span> ou <span class="k c">A<i>♣</i></span><span class="k d">9<i>♦</i></span>.</p>
+    <p>A5s bloqueia AA e AK, faz nut flush e wheel quando pago e é fácil de largar contra 4-bet. A9o fica dominada por AT–AK nos calls e quase não joga contra 4-bet.</p>
+    <p class="vv">3-bet com A5s; A9o é fold ou call conforme a mesa.</p>
+   </div>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-erros" data-d="Os vinte erros que mais custam e como corrigir" data-tr="misto" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Os 20 leaks mais caros</h1><p>Se você corrigir só um por semana, em cinco meses joga outro jogo.</p></div></header>
+ <div class="w cc">
+<table class="stack">
+   <thead><tr><th>Leak</th><th>Correção</th></tr></thead>
+   <tbody>
+    <tr><td>Jogar mãos demais fora de posição</td><td>Ranges por posição; do SB, 3-bet ou fold</td></tr>
+    <tr><td>Limp como primeiro a entrar</td><td>Entre aumentando</td></tr>
+    <tr><td>Pagar 3-bets demais fora de posição</td><td>Mais 4-bet ou fold; calls só com mãos jogáveis</td></tr>
+    <tr><td>3-bet só com premium</td><td>Inclua blefes com blockers e jogabilidade (A5s–A2s)</td></tr>
+    <tr><td>Defesa errada do BB</td><td>Use pot odds; defenda suited e conectadas, largue offsuit lixo</td></tr>
+    <tr><td>C-bet automática</td><td>Decida pela textura e pela vantagem de range</td></tr>
+    <tr><td>Passividade com draws</td><td>Semiblefe quando houver fold equity</td></tr>
+    <tr><td>Casar com top pair em pote grande e SPR alto</td><td>Controle o pote; respeite raises em várias ruas</td></tr>
+    <tr><td>Pagar raises de river de jogadores passivos</td><td>Folde bluff-catchers: a população blefa pouco ali</td></tr>
+    <tr><td>Blefar calling stations</td><td>Valor fino e grande, zero blefe</td></tr>
+    <tr><td>Não apostar valor fino</td><td>Aposte se é pago por pior mais da metade das vezes</td></tr>
+    <tr><td>Slowplay em board molhado</td><td>Aposte mãos fortes; construa o pote e negue equity</td></tr>
+    <tr><td>Sizing que revela a força</td><td>Tamanhos por range, não por mão</td></tr>
+    <tr><td>Ignorar a profundidade de stack em torneio</td><td>Estratégia por faixa de BB; push/fold abaixo de ~12 BB</td></tr>
+    <tr><td>Ignorar o ICM, ou temê-lo sendo chip leader</td><td>Calls apertados na bolha; pressão quando você cobre</td></tr>
+    <tr><td>Tilt e sessões longas demais</td><td>Pare por estado e tempo; pausas programadas</td></tr>
+    <tr><td>Pensar por resultado</td><td>Avalie decisões e confira com ferramentas</td></tr>
+    <tr><td>Não revisar mãos</td><td>10 mãos por sessão e revisão semanal do banco</td></tr>
+    <tr><td>Banca curta ou subir para recuperar</td><td>Regras fixas de banca, escritas</td></tr>
+    <tr><td>Má seleção de mesa</td><td>Priorize mesas com jogadores mais fracos</td></tr>
+   </tbody>
+  </table>
+ </div>
+ </article>
+
+ <article class="cap" id="c-etica" data-d="O que dá banimento e o que pega mal" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Ética, regras dos sites e etiqueta</h1><p>As regras que protegem o jogo, a sua conta e a sua reputação.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <ul>
+    <li><strong>Proibido em qualquer site sério:</strong> auxílio em tempo real (RTA), bots, conluio entre jogadores, chip dumping, múltiplas contas e alguém jogando por você. Dá banimento e confisco de saldo.</li>
+    <li><strong>Ferramentas:</strong> solvers e tabelas só para estudo fora da mesa. HUDs e trackers são permitidos em alguns sites e proibidos em outros. Leia as regras do seu.</li>
+    <li><strong>Angle shooting</strong> (esconder fichas grandes, fingir fold, anúncios ambíguos para induzir erro) é antiético e pode ser punido pelo diretor.</li>
+   </ul>
+   <ul>
+    <li><strong>Etiqueta:</strong> aja na sua vez, não demore de propósito para mostrar a mão vencedora (slowroll), não comente mãos em andamento, não critique jogadores fracos e trate o dealer com respeito.</li>
+    <li><strong>Proteja suas cartas</strong> e anuncie ações com clareza; em dúvida, chame o diretor.</li>
+   </ul>
+  </div>
+ </div>
+ </article>
+
+ <article class="cap" id="c-recursos" data-d="Software, livros e as fontes deste guia" data-tr="misto" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Ferramentas e livros</h1><p>O que usar para estudar fora daqui, e de onde vieram os números daqui.</p></div></header>
+ <div class="w cc">
+<div class="g2">
+   <div>
+    <h3>Software (verificado em dezembro de 2026)</h3>
+    <ul>
+     <li><strong>Estudo e solver:</strong> GTO Wizard, que em 2026 ganhou solver pré-flop multiway (fevereiro), solver de PLO (maio) e resolução pré-flop com ICM (setembro); PioSOLVER (versão 3) e GTO+ no desktop.</li>
+     <li><strong>Tracker e HUD:</strong> PokerTracker 4, Hold'em Manager 3, Hand2Note, Poker Copilot (forte no Mac) e DriveHUD 2.</li>
+     <li><strong>ICM e push/fold:</strong> HoldemResources Calculator (HRC) e ICMIZER.</li>
+     <li><strong>Equity e ranges:</strong> Equilab e Flopzilla, os clássicos para treinar range contra board.</li>
+    </ul>
+    <p class="nt">Fontes: <a href="https://www.pokernews.com/news/2026/02/gto-wizard-launches-multiway-preflop-solver-50550.htm">PokerNews (fev/2026)</a>, <a href="https://www.pokerlistings.com/poker-tools/trackers/gto-wizard">PokerListings</a>, <a href="https://www.pokernews.com/news/2026/09/gto-wizard-now-comes-with-preflop-icm-solving-52401.htm">PokerNews (set/2026)</a>, <a href="https://pokerfuse.com/tcgk">Pokerfuse</a>, <a href="https://www.vip-grinders.com/poker-tools/pokertracker-4-review/">VIP-Grinders</a>.</p>
+   </div>
+   <div>
+    <h3>Livros que valem a leitura</h3>
+    <ul>
+     <li><strong>Teoria:</strong> <em>The Theory of Poker</em> (David Sklansky, 1987); <em>The Mathematics of Poker</em> (Bill Chen e Jerrod Ankenman, 2006); <em>Applications of No-Limit Hold'em</em> (Matthew Janda, 2013); <em>Modern Poker Theory</em> (Michael Acevedo, 2019); <em>Play Optimal Poker</em> (Andrew Brokos, 2019).</li>
+     <li><strong>Torneios e prática:</strong> <em>Harrington on Hold'em</em> (Dan Harrington e Bill Robertie, 2004–2006); <em>Kill Everyone</em> (Lee Nelson, Tysen Streib e Steven Heston, 2007); <em>Professional No-Limit Hold'em</em> (Matt Flynn, Sunny Mehta e Ed Miller, 2007).</li>
+     <li><strong>Mente e decisão:</strong> <em>The Mental Game of Poker</em> (Jared Tendler e Barry Carter, 2011); <em>Elements of Poker</em> (Tommy Angelo, 2007); <em>Thinking in Bets</em> (Annie Duke, 2018).</li>
+     <li><strong>Tells:</strong> <em>Reading Poker Tells</em> (Zachary Elwood, 2012); <em>Caro's Book of Poker Tells</em> (Mike Caro).</li>
+    </ul>
+   </div>
+  </div><h3>De onde vêm os números</h3><ul><li><strong>Probabilidades:</strong> contagem exata. O avaliador de mãos foi conferido contra as 133.784.560 combinações de sete cartas.</li><li><strong>Equity:</strong> exata sempre que as cartas são conhecidas ou há flop; por simulação nos outros casos, com a margem na tela.</li><li><strong>Ranges:</strong> simplificações próprias, calibradas por frequências publicadas por <a href="https://www.vip-grinders.com/poker-strategy/3-bet/">VIP-Grinders</a>, PokerCoaching e RangeConverter. Não são saída de solver.</li><li><strong>Push/fold:</strong> equilíbrio de Nash calculado sobre uma matriz de equity de 169 × 169 mãos.</li><li><strong>Mesa:</strong> bots com política própria. A análise olha uma rua à frente contra o range real de cada um.</li></ul>
+ </div>
+ </article>
+
+ <article class="cap" id="c-glossario" data-d="117 termos em português claro" data-tr="teoria" hidden>
+ <header class="felt cab"><div class="w"><a href="#guia">Todos os capítulos</a><h1>Glossário</h1><p>O vocabulário da mesa, sem enrolação.</p></div></header>
+ <div class="w cc">
+<label style="max-width:420px">Filtrar termos<input id="gq" type="search" placeholder="blocker, SPR, float" autocomplete="off"></label>
+  <p class="nt" id="gn"></p>
+  <dl class="dc2" id="glist">
+   <div><dt>3-bet</dt><dd>Primeiro re-raise do pré-flop (o open conta como a "2-bet").</dd></div>
+   <div><dt>4-bet / 5-bet</dt><dd>Os re-raises seguintes.</dd></div>
+   <div><dt>ABI</dt><dd>Buy-in médio dos torneios que você joga.</dd></div>
+   <div><dt>Agressor</dt><dd>Quem fez a última aposta ou raise.</dd></div>
+   <div><dt>All-in (shove)</dt><dd>Apostar todas as fichas.</dd></div>
+   <div><dt>Alpha</dt><dd>Fold necessário para um blefe empatar: aposta ÷ (pote + aposta).</dd></div>
+   <div><dt>Ante / BB ante</dt><dd>Aposta obrigatória extra; no BB ante, o big blind paga pela mesa toda.</dd></div>
+   <div><dt>Backdoor</dt><dd>Draw que precisa de turn e river, como três cartas do naipe no flop.</dd></div>
+   <div><dt>Bad beat</dt><dd>Perder sendo grande favorito.</dd></div>
+   <div><dt>Barrel</dt><dd>Apostar de novo na rua seguinte (double, triple barrel).</dd></div>
+   <div><dt>bb/100</dt><dd>Big blinds ganhos a cada 100 mãos; o winrate do cash.</dd></div>
+   <div><dt>Blank (brick)</dt><dd>Carta que não muda nada na mão.</dd></div>
+   <div><dt>Blefe</dt><dd>Aposta para fazer uma mão melhor foldar.</dd></div>
+   <div><dt>Blinds</dt><dd>Apostas obrigatórias do small e do big blind.</dd></div>
+   <div><dt>Blocker</dt><dd>Carta na sua mão que reduz os combos possíveis do rival.</dd></div>
+   <div><dt>Bluff-catcher</dt><dd>Mão que só ganha de blefes.</dd></div>
+   <div><dt>Board</dt><dd>As cartas comunitárias.</dd></div>
+   <div><dt>Bolha (bubble)</dt><dd>Momento logo antes de a premiação começar.</dd></div>
+   <div><dt>Bounty</dt><dd>Prêmio por eliminar um jogador (KO, PKO).</dd></div>
+   <div><dt>Broadway</dt><dd>Cartas de 10 a ás; também a sequência A-K-Q-J-T.</dd></div>
+   <div><dt>Bubble factor</dt><dd>Quanto vale perder fichas em relação a ganhá-las, sob ICM.</dd></div>
+   <div><dt>Button (BTN)</dt><dd>O botão do dealer, a melhor posição da mesa.</dd></div>
+   <div><dt>Buy-in</dt><dd>Valor de entrada no torneio; no cash, o stack padrão (100 BB).</dd></div>
+   <div><dt>C-bet</dt><dd>Aposta de continuação de quem deu raise na rua anterior.</dd></div>
+   <div><dt>Calling station</dt><dd>Jogador que paga demais e raramente aumenta.</dd></div>
+   <div><dt>Capado (capped)</dt><dd>Range sem as mãos mais fortes.</dd></div>
+   <div><dt>Check-raise</dt><dd>Checar e aumentar depois que o rival aposta.</dd></div>
+   <div><dt>Chip EV</dt><dd>Valor esperado medido em fichas, sem ICM.</dd></div>
+   <div><dt>Chop</dt><dd>Dividir o pote ou o prêmio.</dd></div>
+   <div><dt>Coinflip</dt><dd>Confronto perto de 50/50, como par contra duas overcards.</dd></div>
+   <div><dt>Combo</dt><dd>Combinação específica de duas cartas, como <span class="k s">A<i>♠</i></span><span class="k s">K<i>♠</i></span>.</dd></div>
+   <div><dt>Combo draw</dt><dd>Dois draws ao mesmo tempo, como flush e sequência.</dd></div>
+   <div><dt>Cooler</dt><dd>Mão muito forte perdendo para outra mais forte, sem erro de ninguém.</dd></div>
+   <div><dt>Cutoff (CO)</dt><dd>Posição imediatamente à direita do botão.</dd></div>
+   <div><dt>Dead money</dt><dd>Fichas no pote de quem já desistiu.</dd></div>
+   <div><dt>Delayed c-bet</dt><dd>Checar o flop como agressor e apostar o turn.</dd></div>
+   <div><dt>Donk bet</dt><dd>Aposta fora de posição contra quem foi o agressor na rua anterior.</dd></div>
+   <div><dt>Downswing</dt><dd>Período longo de perdas.</dd></div>
+   <div><dt>Draw</dt><dd>Mão incompleta que pode melhorar, como flush draw.</dd></div>
+   <div><dt>Effective stack</dt><dd>O menor stack entre os envolvidos: o que realmente está em jogo.</dd></div>
+   <div><dt>Equity</dt><dd>Sua fatia do pote se as cartas fossem distribuídas até o fim agora.</dd></div>
+   <div><dt>Equity realization</dt><dd>Quanto da equity bruta você converte em fichas, dadas posição e jogabilidade.</dd></div>
+   <div><dt>EV</dt><dd>Valor esperado: média ponderada dos resultados de uma decisão.</dd></div>
+   <div><dt>Fish</dt><dd>Jogador recreativo e fraco.</dd></div>
+   <div><dt>Float</dt><dd>Pagar em posição para tomar o pote numa rua seguinte.</dd></div>
+   <div><dt>Fold equity</dt><dd>Valor que vem dos folds do rival.</dd></div>
+   <div><dt>Freeroll</dt><dd>Situação em que você não pode perder e ainda pode ganhar.</dd></div>
+   <div><dt>GTO</dt><dd>Estratégia de equilíbrio, que não pode ser explorada.</dd></div>
+   <div><dt>Gutshot</dt><dd>Draw de sequência por dentro: 4 outs.</dd></div>
+   <div><dt>Hero call</dt><dd>Pagar com mão fraca apostando que o rival blefa.</dd></div>
+   <div><dt>Hijack (HJ)</dt><dd>Posição à direita do cutoff.</dd></div>
+   <div><dt>HUD</dt><dd>Estatísticas dos rivais exibidas sobre a mesa online.</dd></div>
+   <div><dt>ICM</dt><dd>Modelo que converte fichas em valor de prêmio no torneio.</dd></div>
+   <div><dt>Implied odds</dt><dd>Ganhos futuros esperados quando você acerta o draw.</dd></div>
+   <div><dt>IP / OOP</dt><dd>Em posição (age depois) / fora de posição (age antes).</dd></div>
+   <div><dt>ITM</dt><dd>In the money: dentro da premiação.</dd></div>
+   <div><dt>Kicker</dt><dd>Carta que desempata jogos do mesmo valor.</dd></div>
+   <div><dt>LAG / TAG</dt><dd>Loose-aggressive / tight-aggressive: estilos de jogo agressivos, solto ou apertado.</dd></div>
+   <div><dt>Leak</dt><dd>Erro recorrente que custa dinheiro.</dd></div>
+   <div><dt>Limp</dt><dd>Apenas pagar o big blind no pré-flop.</dd></div>
+   <div><dt>Lojack (LJ)</dt><dd>Posição à direita do hijack; no 6-max, o primeiro a falar.</dd></div>
+   <div><dt>MDF</dt><dd>Frequência mínima de defesa: pote ÷ (pote + aposta).</dd></div>
+   <div><dt>Merged (linear)</dt><dd>Range com as melhores mãos em sequência, sem polarizar.</dd></div>
+   <div><dt>Min-raise</dt><dd>O menor raise permitido.</dd></div>
+   <div><dt>Monotone</dt><dd>Flop de um só naipe.</dd></div>
+   <div><dt>MTT</dt><dd>Torneio multimesas.</dd></div>
+   <div><dt>Multiway</dt><dd>Pote disputado por três ou mais jogadores.</dd></div>
+   <div><dt>Nit</dt><dd>Jogador muito apertado.</dd></div>
+   <div><dt>Node lock</dt><dd>Fixar a estratégia de um jogador num ponto da árvore do solver.</dd></div>
+   <div><dt>Nuts</dt><dd>A melhor mão possível naquele board.</dd></div>
+   <div><dt>OESD</dt><dd>Sequência aberta nas duas pontas: 8 outs.</dd></div>
+   <div><dt>Open / RFI</dt><dd>Primeiro raise da mão (raise first in).</dd></div>
+   <div><dt>Out</dt><dd>Carta que transforma sua mão na vencedora.</dd></div>
+   <div><dt>Overbet</dt><dd>Aposta maior que o pote.</dd></div>
+   <div><dt>Overcard</dt><dd>Carta maior que as do board ou que o seu par.</dd></div>
+   <div><dt>Overpair</dt><dd>Par na mão maior que todas as cartas do board.</dd></div>
+   <div><dt>PFR</dt><dd>% das mãos com raise no pré-flop.</dd></div>
+   <div><dt>PKO</dt><dd>Torneio com bounties progressivos.</dd></div>
+   <div><dt>Polarizado</dt><dd>Range de mãos muito fortes e blefes, sem as médias.</dd></div>
+   <div><dt>Pot control</dt><dd>Manter o pote pequeno com mão média.</dd></div>
+   <div><dt>Pot odds</dt><dd>Relação entre o valor do call e o pote.</dd></div>
+   <div><dt>Probe</dt><dd>Aposta do caller no turn depois que o agressor checou o flop.</dd></div>
+   <div><dt>Rainbow</dt><dd>Flop de três naipes diferentes.</dd></div>
+   <div><dt>Rake / rakeback</dt><dd>Taxa da casa / devolução de parte dela.</dd></div>
+   <div><dt>Range</dt><dd>Conjunto de mãos que um jogador pode ter.</dd></div>
+   <div><dt>Reshove (resteal)</dt><dd>All-in por cima de um raise.</dd></div>
+   <div><dt>Reverse implied odds</dt><dd>Perdas futuras quando você acerta e ainda está atrás.</dd></div>
+   <div><dt>River / turn</dt><dd>Quinta / quarta carta comunitária.</dd></div>
+   <div><dt>ROI</dt><dd>Retorno sobre o investimento em torneios.</dd></div>
+   <div><dt>RTA</dt><dd>Auxílio em tempo real durante o jogo; proibido.</dd></div>
+   <div><dt>Run it twice</dt><dd>Distribuir o restante do board duas vezes num all-in.</dd></div>
+   <div><dt>Satélite</dt><dd>Torneio cujo prêmio é a vaga em outro torneio.</dd></div>
+   <div><dt>Semiblefe</dt><dd>Aposta com draw: ganha com o fold ou acertando.</dd></div>
+   <div><dt>Set / trips</dt><dd>Trinca com par na mão / com par na mesa.</dd></div>
+   <div><dt>Set mining</dt><dd>Pagar com par pequeno buscando o set.</dd></div>
+   <div><dt>Showdown</dt><dd>Revelação das cartas no fim da mão.</dd></div>
+   <div><dt>Side pot</dt><dd>Pote paralelo quando alguém está all-in.</dd></div>
+   <div><dt>Sizing</dt><dd>Tamanho da aposta.</dd></div>
+   <div><dt>Slowplay</dt><dd>Jogar passivamente uma mão forte para induzir apostas.</dd></div>
+   <div><dt>Slowroll</dt><dd>Demorar de propósito para mostrar a mão vencedora; falta de etiqueta.</dd></div>
+   <div><dt>Solver</dt><dd>Programa que calcula estratégias de equilíbrio.</dd></div>
+   <div><dt>SPR</dt><dd>Stack efetivo ÷ pote no flop.</dd></div>
+   <div><dt>Squeeze</dt><dd>3-bet depois de um open e um ou mais calls.</dd></div>
+   <div><dt>Steal</dt><dd>Raise das posições finais para roubar os blinds.</dd></div>
+   <div><dt>Straddle</dt><dd>Aposta cega opcional de 2 BB, comum ao vivo.</dd></div>
+   <div><dt>Suited / offsuit</dt><dd>Duas cartas do mesmo naipe / de naipes diferentes.</dd></div>
+   <div><dt>Suited connector</dt><dd>Cartas consecutivas do mesmo naipe, como <span class="k h">7<i>♥</i></span><span class="k h">6<i>♥</i></span>.</dd></div>
+   <div><dt>Tank</dt><dd>Pensar por muito tempo antes de agir.</dd></div>
+   <div><dt>Thin value</dt><dd>Value bet com mão só um pouco melhor que o range de call do rival.</dd></div>
+   <div><dt>Tilt</dt><dd>Jogar pior por causa da emoção.</dd></div>
+   <div><dt>UTG</dt><dd>Under the gun: primeiro a agir no pré-flop.</dd></div>
+   <div><dt>Value bet</dt><dd>Aposta feita para ser paga por mão pior.</dd></div>
+   <div><dt>Variância</dt><dd>Oscilação dos resultados em torno do esperado.</dd></div>
+   <div><dt>VPIP</dt><dd>% das mãos em que o jogador põe dinheiro voluntariamente.</dd></div>
+   <div><dt>WTSD / W$SD</dt><dd>Frequência de ida ao showdown / de vitória nele.</dd></div>
+   <div><dt>Wet / dry</dt><dd>Board molhado (cheio de draws) / seco.</dd></div>
+   <div><dt>Wheel</dt><dd>A sequência A-2-3-4-5.</dd></div>
+  </dl>
+ </div>
+ </article>
+</section>
+</main>
+
+<nav class="dock" aria-label="Principal">
+ <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500L12 4l8 7.500M6 10v9.500h12V10"/></svg>Início</a>
+ <a href="#treino"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12h.01"/></svg>Treinar</a>
+ <a href="#mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="9" height="13" rx="1.8" transform="rotate(-9 9.5 10)"/><path d="M14.5 5.300l4 .8a1.7 1.7 0 0 1 1.3 2l-2.1 10a1.7 1.7 0 0 1-2 1.300l-4.6-1"/></svg>Mesa</a>
+ <a href="#ferramentas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 7.500h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>Ferramentas</a>
+ <a href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.5 4 4.800v13.400c3-.3 6 .2 8 1.7 2-1.5 5-2 8-1.700V4.800c-3-.3-6 .2-8 1.700zM12 6.500v13.4"/></svg>Guia</a>
+</nav>
+
+<dialog id="dBusca" aria-label="Buscar no guia"><header><form id="fBusca" style="flex:1"><input id="bq" type="search" placeholder="MDF, squeeze, bolha…" aria-label="Buscar no guia" autocomplete="off"></form><button type="button" class="ib" data-x aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="dcorpo"><ul class="ach" id="bres"></ul></div></dialog>
+
+<dialog id="dAjustes" aria-labelledby="ajT"><header><h2 id="ajT">Ajustes</h2><button type="button" class="ib" data-x aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="dcorpo">
+ <label class="sw"><span>Baralho de quatro cores<small>Ouros azul e paus verde, para não confundir flush</small></span><input type="checkbox" id="cfD4" data-c="d4"></label>
+ <label class="sw"><span>Mostrar o perfil dos bots<small>Desligado, você vê só VPIP e PFR e tenta adivinhar</small></span><input type="checkbox" id="cfPe" data-c="perfis"></label>
+ <label class="sw"><span>Nota logo depois de cada decisão<small>Desligado, a nota fica só para o fim da mão</small></span><input type="checkbox" id="cfFb" data-c="fb"></label>
+ <label class="sw"><span>Pular mãos que são fold óbvio<small>Mais decisões por minuto</small></span><input type="checkbox" id="cfJo" data-c="jog"></label>
+ <label class="sw"><span>Ritmo rápido na mesa</span><input type="checkbox" id="cfRa" data-c="rapido"></label>
+ <label style="padding:14px 0">Adversários<select id="cfMesa"><option value="mista">Mesa mista: um de cada perfil</option><option value="regs">Mesa de regulares: difícil</option><option value="recre">Mesa recreativa: fácil</option></select></label>
+ <section class="lvp" aria-labelledby="lvT"><h3 id="lvT">Levar meu progresso</h3><p class="nt">Para trazer do artefato no Claude ou levar a outro aparelho: copie o código em um e cole no outro.</p>
+  <div class="lvb"><button type="button" class="b s" id="pgC">Copiar código</button><button type="button" class="b s g" id="pgV">Colar código</button></div>
+  <div id="pgB" hidden><label>Código do progresso<textarea id="pgT" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label><button type="button" class="b s" id="pgJ">Juntar ao progresso daqui</button></div>
+  <p id="pgM" role="status"></p></section>
+ <button type="button" class="b s g" id="zera">Apagar meu progresso</button>
+ <p class="nt" style="margin:18px 0 0"><span id="semNet">Guardando o app neste aparelho…</span> Versão de 21/12/2026.</p>
+</div></dialog>
+
+<dialog id="dPerfil" aria-labelledby="pfT"><header><h2 id="pfT"></h2><button type="button" class="ib" data-x aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="dcorpo" id="pfC"></div></dialog>
+
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/teoria.js"></script>
+<script src="js/app.js"></script>
+<script src="js/treino.js"></script>
+<script src="js/ferramentas.js"></script>
+<div class="nova" id="nova" role="status" hidden><span>Há uma versão nova</span><button type="button" class="b s" id="novaB">Atualizar</button></div>
+<script src="js/mesa.js"></script>
+<script>APP.inicia();</script>
+<script src="js/instalado.js"></script>
+</body>
+</html>
