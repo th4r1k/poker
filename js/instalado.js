@@ -16,6 +16,18 @@ if (app && ios) {
   const r = document.documentElement, f = $('faixa'), mede = () => { r.style.removeProperty('--st'); if (!f.offsetHeight && innerHeight > innerWidth && screen.height > 800 && innerHeight > screen.height - 3) r.style.setProperty('--st', '59px'); };
   mede(); setTimeout(mede, 600); addEventListener('resize', mede);
 }
+/* a ilha deste app, na página principal. O barco na barra de cima some dentro de um capítulo do guia; no app instalado ele não aparece */
+const barco = $('barco'), indice = $('g-idx'), guia = $('v-guia'), links = document.querySelectorAll('#barco,#ilhas a');
+const rema = () => { barco.hidden = !guia.hidden && indice.hidden; }; addEventListener('hashchange', rema); rema();
+/* o app só existe em português: quem veio da página em inglês volta para ela */
+let en = /\/en\/$/.test(document.referrer); try { en = en || localStorage.idioma === 'en'; } catch (e) { }
+if (en) links.forEach(a => { a.href = '/en/' + a.hash; });
+/* se a página das ilhas ficou aberta antes desta, volta para ela como estava, sem carregar de novo */
+links.forEach(a => a.addEventListener('click', e => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  try { const n = navigation, v = n.entries().slice(0, n.currentEntry.index).reverse().find(x => x.url === a.href); if (v) { e.preventDefault(); n.traverseTo(v.key); } } catch (x) { }
+}));
+
 /* pede ao aparelho para não apagar o progresso quando faltar espaço */
 if (app && nav.storage && nav.storage.persist) nav.storage.persist().catch(() => { });
 
